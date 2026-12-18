@@ -1064,7 +1064,7 @@ html,body{overflow-x:clip}
               <tr data-st="doc"><td><div class="cust"><div class="ava" style="background:#2b2f37">LF</div><div><b>Lucía Ferreyra</b><span>DNI 35.770.214</span></div></div></td><td>ARCA</td><td class="tnum">$10.000.000</td><td><span class="badge b-doc">Falta doc.</span></td></tr>
               <tr data-st="aprob"><td><div class="cust"><div class="ava" style="background:var(--ok)">DS</div><div><b>Diego Sosa</b><span>DNI 30.221.567</span></div></div></td><td>Gendarmería</td><td class="tnum">$6.500.000</td><td><span class="badge b-aprob">Aprobado</span></td></tr>
               <tr data-st="proceso"><td><div class="cust"><div class="ava" style="background:var(--azul)">PM</div><div><b>Paula Medina</b><span>DNI 27.998.401</span></div></div></td><td>GCBA</td><td class="tnum">$4.000.000</td><td><span class="badge b-proceso">En proceso</span></td></tr>
-              <tr data-st="nuevo"><td><div class="cust"><div class="ava" style="background:var(--rojo)">HN</div><div><b>Hernán Nieva</b><span>DNI 33.610.092</span></div></div></td><td>Chubut (pasivo)</td><td class="tnum">$3.200.000</td><td><span class="badge b-nuevo">Nuevo</span></td></tr>
+              <tr data-st="nuevo"><td><div class="cust"><div class="ava" style="background:var(--rojo)">HN</div><div><b>Hernán Nieva</b><span>DNI 33.610.092</span></div></div></td><td>Santa Fe (jubilado)</td><td class="tnum">$3.200.000</td><td><span class="badge b-nuevo">Nuevo</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -1454,13 +1454,13 @@ function reqFor(cat,sub){
   /* Excepciones: Municipalidad de Rosario y UNR mantienen 3 recibos. */
   if(cat==='MUNIC-ROSARIO'||cat==='UNR')
     return [{t:'file',k:'recibos',l:'Últimos 3 recibos de sueldo',hint:'PDF o imagen. Podés subirlos de a uno.',n:3,opc:true}];
-  /* Resto (PUBLICO-SF, PUBLICO-CABA, PUBLICO-ER, PUBLICO-CHUBUT, JUBILADO-SF): 1 recibo. */
+  /* Resto (PUBLICO-SF, PUBLICO-CABA, PUBLICO-ER, JUBILADO-SF): 1 recibo. */
   return [{t:'file',k:'recibo',l:'Último recibo de sueldo o haberes',hint:'PDF o imagen.',n:1,opc:true}];
 }
 
 var CAT_LABEL={
   'PUBLICO-SF':'Empleado público · Santa Fe','PUBLICO-CABA':'Empleado público · CABA',
-  'PUBLICO-ER':'Entre Ríos','PUBLICO-CHUBUT':'Empleado público · Chubut',
+  'PUBLICO-ER':'Entre Ríos',
   'MUNIC-SF':'Municipal · Santa Fe','MUNIC-ROSARIO':'Municipalidad de Rosario',
   'JUBILADO-SF':'Jubilado · Santa Fe',
   'FFSS-ACTIVO':'Fuerzas de seguridad · activo','FFSS-RETIRADO':'Fuerzas de seguridad · retirado',
