@@ -480,6 +480,195 @@ tbody tr:hover{background:var(--humo)}
   .reveal{opacity:1!important;transform:none!important;filter:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ===== Representación institucional de Mutual Aginco (propuesta) ===== */
+.announce{background:var(--azul);color:#fff;font-size:13.5px;font-weight:600;text-align:center;padding:9px 16px;line-height:1.35}
+.announce b{font-weight:800}
+.announce a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin-left:12px;white-space:nowrap}
+.hero{padding-top:176px}
+.hero-photo{position:relative;z-index:1}
+.hero-photo::before{content:"";position:absolute;right:-34px;top:-34px;width:200px;height:200px;border-radius:50%;background:var(--rojo);z-index:-1}
+.hero-photo::after{content:"";position:absolute;left:-30px;bottom:-30px;width:130px;height:130px;border-radius:50%;background:#B9DC4B;z-index:-1}
+.hero-photo img{display:block;width:100%;height:560px;object-fit:cover;object-position:68% 40%;border-radius:32px;box-shadow:0 30px 70px rgba(23,67,130,.22)}
+.hero-chip{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:13px 18px;font-weight:800;font-size:15px;color:var(--texto);box-shadow:0 18px 40px rgba(10,10,10,.18)}
+.hero-chip .ci{flex:none;width:36px;height:36px;border-radius:11px;background:var(--rojo);color:#fff;display:flex;align-items:center;justify-content:center}
+.hero-chip .ci svg{width:19px;height:19px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hero-chip small{display:block;font-weight:600;font-size:12px;color:var(--texto-tenue)}
+.hero-chip.c1{left:-26px;bottom:64px}
+.hero-chip.c2{right:22px;bottom:-22px}
+.respaldo{background:#F4F5F6;padding:84px 0;margin-top:0}
+.respaldo-in{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.respaldo .eyebrow{color:var(--rojo)}
+.respaldo h2{font-size:clamp(28px,3.4vw,42px);margin:14px 0 16px;letter-spacing:-.03em}
+.respaldo h2 .mark{color:var(--azul)}
+.respaldo-lead{color:var(--texto-suave);font-size:17px;max-width:30em;margin-bottom:26px}
+.ben{display:flex;flex-direction:column;gap:14px}
+.ben-card{display:flex;gap:18px;align-items:center;background:#fff;border-radius:var(--r);padding:20px 24px;box-shadow:var(--sh-sm)}
+.ben-ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--rojo);color:#fff;display:flex;align-items:center;justify-content:center}
+.ben-ic svg{width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ben-card h3{font-size:19px;letter-spacing:-.02em;margin-bottom:2px}
+.ben-card p{font-size:14.5px;color:var(--texto-suave);margin:0}
+.ben-card.prod{border-left:8px solid var(--rojo)}.ben-card.prod.lima{border-left-color:#B9DC4B}.ben-card.prod.lima .ben-ic{background:#B9DC4B;color:var(--azul)}.respaldo-benef{font-size:15.5px;color:var(--texto-suave);margin:18px 0 0;max-width:34em}.respaldo-note{font-size:12.5px;color:var(--texto-tenue);margin:14px 0 18px}
+.respaldo-by{display:flex;align-items:center;gap:14px;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--texto-suave)}
+.respaldo-by img{height:34px;width:auto;mix-blend-mode:multiply}
+@media(max-width:860px){.respaldo-in{grid-template-columns:1fr;gap:34px}.hero{padding-top:164px}.announce{font-size:12.5px;padding:8px 14px}.respaldo{padding:56px 0}.hero-photo img{height:340px}.hero-photo::before{right:-12px;top:-18px;width:120px;height:120px}.hero-chip.c1{left:8px}.hero-chip.c2{right:8px}}
+.foot .foot-by{display:flex;align-items:center;gap:12px;margin:16px 0 4px}.foot .foot-by img{height:26px;width:auto;filter:grayscale(1) invert(1);mix-blend-mode:screen;opacity:.95}.respaldo h2,.respaldo-lead,.respaldo-benef{text-wrap:balance}.foot-aginco{background:#fff;border-radius:var(--r-sm);padding:14px 18px;display:inline-block;margin:6px 0 14px}
+.foot-aginco img{display:block;height:38px;width:auto;mix-blend-mode:multiply}
+.foot .foot-rep{font-size:13.5px;color:#cfd3da;max-width:26em;margin-bottom:6px}
+.foot .foot-rep a{display:inline;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0}
+
+/* HERO foto completa */
+.hero{padding:156px 0 150px;min-height:700px;background:#0E2A52 var(--herobg) 62% 22%/cover no-repeat;color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;width:auto;height:auto;max-width:none;max-height:none;top:0;right:0;border-radius:0;transform:none;animation:none;background:linear-gradient(90deg,rgba(14,42,82,.92) 0%,rgba(14,42,82,.78) 38%,rgba(14,42,82,.18) 70%,rgba(14,42,82,0) 100%);z-index:0}
+.hero::after{display:none}
+.hero-grid{display:block;position:relative;z-index:2}
+.hero-txt{max-width:640px}
+.hero .pill{background:#fff;color:var(--azul);font-weight:800}
+.hero h1{color:#fff;font-size:clamp(36px,4.4vw,58px);margin-top:20px;letter-spacing:-.03em}
+.hero h1 .mark{color:#B9DC4B}
+.hero .lead{color:#DCE6F5;max-width:28em}
+.hero .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.65);box-shadow:none}
+.hero .trust .t b{color:#fff}.hero .trust .t span{color:#BFCDE4}
+.hero-chip{z-index:3}
+.hero-chip{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);box-shadow:0 14px 34px rgba(8,24,52,.28);min-width:300px}
+.hero-chip{min-height:0;box-sizing:border-box;white-space:nowrap;width:auto;min-width:0}
+.hero-chip.c1{right:40px;left:auto;top:auto;bottom:118px;--r:-1.6deg;animation:hfloat 6.5s ease-in-out infinite}
+.hero-chip.c2{right:330px;left:auto;top:auto;bottom:-6px;--r:1.2deg;animation:hfloat 7.8s ease-in-out -2s infinite}
+.hero-chip.c3{right:-6px;left:auto;top:auto;bottom:-72px;--r:2deg;padding:10px 16px;animation:hfloat 5.8s ease-in-out -4s infinite}
+@keyframes hfloat{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-9px) rotate(var(--r))}}
+.sec-prod{margin:26px 0 24px}.sec-prod h3{font-size:17px;margin:0 0 10px;color:var(--azul)}
+.prod-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prod-mini div{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--sh-sm);border-left:6px solid var(--rojo);font-size:14.5px}
+.prod-mini div.lima{border-left-color:#B9DC4B}.prod-mini b{display:block;font-size:15px;color:var(--texto)}.prod-mini span{color:var(--texto-suave)}
+.nav:not(.solid) .logo{filter:brightness(0) invert(1)}
+.nav:not(.solid) .nav-links a{color:#fff}
+@media(max-width:860px){.hero{padding:170px 0 90px}.hero::before{background:rgba(14,42,82,.72)}.hero-chip{display:none}}
+.facts{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}.facts .f{display:flex;flex-direction:column}.facts .f b{font-family:var(--disp);font-size:24px;font-weight:700;color:#fff}.facts .f span{font-size:12.5px;color:#BFCDE4;font-weight:600}
+.convenios{padding-top:8px}.convenios .sec-head{text-align:center;margin:0 auto 28px;max-width:none}.convenios .sec-head h2{font-size:clamp(24px,3vw,34px)}.conv-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 28px}.conv-logos li{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:20px 30px;display:flex;align-items:center;justify-content:center;min-width:180px;min-height:96px;box-shadow:var(--sh-sm)}.conv-logos img{width:auto;max-width:190px;display:block;object-fit:contain}
+.hero::before{background:radial-gradient(ellipse at 0% 100%,rgba(242,5,5,.16) 0%,rgba(242,5,5,0) 55%),linear-gradient(90deg,rgba(255,255,255,.93) 0%,rgba(255,232,229,.84) 26%,rgba(255,150,140,.34) 46%,rgba(255,120,110,0) 60%,rgba(255,120,110,0) 100%)!important}
+.hero{background-color:#fff!important}
+.hero h1,.hero .facts .f b{color:#16407E!important}
+.hero .lead,.hero .facts .f span{color:#4a5675!important}
+.hero .btn-ghost{background:rgba(255,255,255,.7)!important;color:#16407E!important;border:2px solid #16407E!important}
+.nav:not(.solid) .nav-links a{color:#16407E!important}
+.nav:not(.solid) .logo{filter:none!important}
+@media(max-width:760px){.hero::before{display:block!important;background:rgba(255,246,244,.86)!important}}
+
+/* =====================================================================
+   MOBILE UX (≤860 / ≤760) — menú con íconos, hero, carruseles, footer
+   ===================================================================== */
+.nav-links .mi,.nav-links small,.nav-links .m-foot{display:none}
+.nav-scrim{display:none}
+.rail-dots{display:none}
+.hero-chips{display:contents}
+html,body{overflow-x:clip}
+@media(max-width:860px){
+  .nav-links{align-items:stretch;top:calc(100% + 8px);left:12px;right:12px;padding:8px;border-radius:22px;gap:0;max-height:calc(100dvh - 96px);overflow:auto;box-shadow:0 24px 60px rgba(10,20,40,.22),0 2px 6px rgba(10,20,40,.06);transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .22s var(--ease-out),transform .28s var(--ease-out),visibility .28s}
+  .nav-links.open{transform:none}
+  .nav-links>a,.nav-links .m-wa{display:flex!important;align-items:center;gap:14px;padding:12px;border-radius:14px;color:var(--texto)!important;font-size:16px}
+  .nav-links a::after{display:none}
+  .nav-links>a:active,.nav-links .m-wa:active{background:var(--humo)}
+  .nav-links .mi{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;background:#FDECEC;color:var(--rojo)}
+  .nav-links .ml{display:flex;flex-direction:column;font-family:var(--disp);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .nav-links small{display:block;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--texto-tenue);letter-spacing:0;margin-top:3px}
+  .nav-links>a+a{box-shadow:0 -1px 0 var(--linea)}
+  .nav-links .m-foot{display:block;margin-top:6px;padding:8px 4px 4px;border-top:1px solid var(--linea)}
+  .nav-links .m-wa .mi{background:#E7F8EE;color:#13A150}
+  .nav-links .m-cta{width:100%;justify-content:center;margin-top:6px;padding:15px}
+  .nav-scrim{display:block;position:fixed;inset:0;z-index:59;background:rgba(14,24,44,.32);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  body.nav-open .nav-scrim{opacity:1;visibility:visible}
+  body.nav-open .nav{background:#fff}
+}
+@media(min-width:761px) and (max-width:860px){
+  .hero{padding:430px 0 56px!important;min-height:0!important;background-position:60% 0!important;background-size:auto 600px!important;background-color:#FFF6F4!important}
+  .hero::before{display:block!important;background:linear-gradient(180deg,rgba(255,246,244,0) 0%,rgba(255,246,244,.15) 220px,rgba(255,246,244,.92) 410px,#FFF6F4 480px)!important}
+  .hero-chips{display:none}
+  .hero-txt{max-width:600px}
+}
+/* Notebook chica / tablet horizontal: el título no pisa la foto y las tarjetas no se cortan */
+@media(min-width:861px) and (max-width:1240px){
+  .hero-txt{max-width:min(640px,50vw)}
+  .hero-chip.c1{right:24px;bottom:150px}
+  .hero-chip.c2{right:250px;bottom:30px}
+  .hero-chip.c3{right:24px;bottom:-30px}
+}
+/* Teléfonos muy chicos (≤360): que entren logo, Solicitar y menú */
+@media(max-width:360px){
+  .nav-in{padding:12px 14px;gap:8px}
+  .nav-cta{gap:8px}
+  .nav-cta .btn-rojo{padding:10px 13px;font-size:13.5px}
+  .nav-cta .btn-rojo svg{display:none}
+  .logo{height:17px}
+  .wrap{padding:0 14px}
+  .rail{margin-inline:-14px!important;padding-inline:14px!important;scroll-padding-inline:14px!important}
+  .hero h1{font-size:30px!important}
+  .facts .f b{font-size:17px!important}
+}
+@media(max-width:760px){
+  /* Hero: la foto respira arriba, el texto se apoya sobre un velo que crece hacia abajo */
+  .hero{padding:300px 0 40px!important;min-height:0!important;background-position:58% 0!important;background-size:auto 420px!important;background-color:#FFF6F4!important}
+  .hero::before{display:block!important;background:linear-gradient(180deg,rgba(255,246,244,0) 0%,rgba(255,246,244,.15) 150px,rgba(255,246,244,.92) 290px,#FFF6F4 360px)!important}
+  .hero-grid{display:flex;flex-direction:column}
+  .hero-chips{display:block;order:-1;margin-bottom:14px;text-align:left}
+  .hero-chip{display:none!important}
+  .hero-chip.c3{display:inline-flex!important;position:static;animation:none;transform:none;padding:8px 14px;border-radius:999px;font-size:13px;min-width:0;box-shadow:0 8px 22px rgba(23,67,130,.16)}
+  .hero h1{margin-top:0;font-size:clamp(32px,9.4vw,40px);line-height:1.08}
+  .hero .lead{margin:12px 0 22px;font-size:16px}
+  .hero-cta{gap:10px}
+  .hero-cta .btn{min-height:52px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:22px;background:rgba(255,255,255,.72);border:1px solid rgba(22,64,126,.1);border-radius:16px;padding:12px 4px}
+  .facts .f{align-items:center;text-align:center;padding:0 6px}
+  .facts .f+.f{border-left:1px solid rgba(22,64,126,.12)}
+  .facts .f b{font-size:19px}
+  .facts .f span{font-size:12px}
+  /* Beneficios */
+  .respaldo{padding:44px 0}
+  .respaldo-lead{font-size:16px;line-height:1.7}
+  .respaldo-lead .rl2{display:block;margin-top:4px}
+  .ben-card{padding:16px 18px;gap:14px}
+  .ben-ic{width:46px;height:46px}
+  .ben-card h3{font-size:17px}
+  /* Carruseles horizontales */
+  .rail{display:flex!important;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:18px;margin-inline:-18px;padding:6px 18px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .rail::-webkit-scrollbar{display:none}
+  .rail>*{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+  .rail>.reveal{opacity:1!important;transform:none!important;filter:none!important}
+  .rail>*:hover{transform:none}
+  .rail-dots{display:flex;justify-content:center;gap:6px;margin-top:2px}
+  .rail-dots i{width:6px;height:6px;border-radius:999px;background:rgba(10,10,10,.16);transition:width .3s var(--ease-out),background .3s}
+  .rail-dots i.on{width:20px;background:var(--rojo)}
+  .selector .rail-dots i{background:rgba(255,255,255,.22)}
+  .selector .rail-dots i.on{background:#fff}
+  /* Selector ¿Dónde trabajás? */
+  .selector{padding:28px 18px;border-radius:24px}
+  .selector .sub{margin:10px 0 18px;font-size:15px}
+  .seg-tabs>.seg-tab{flex-basis:62%;padding:16px}
+  .seg-tab .ic{margin-bottom:10px}
+  .seg-tab b{min-height:2.5em;font-size:15.5px}
+  .seg-result{margin-top:14px;padding:20px;gap:16px}
+  .seg-result .cta-box .btn{width:100%;justify-content:center}
+  /* Productos, pasos, seguridad */
+  .groups>.group{padding:22px}
+  .steps>.step{flex-basis:72%}
+  .feat-grid>.feat{flex-basis:78%}
+  .sec-head{margin-bottom:22px}
+  .section{padding:56px 0}
+  .section.tight{padding:40px 0}
+  /* Convenios en grilla 2x2 pareja */
+  .conv-logos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .conv-logos li{min-width:0;min-height:92px;padding:16px}
+  .conv-logos img{max-width:100%;height:auto!important;max-height:52px}
+  .convenios .sec-head h2{text-wrap:balance}
+  /* Carla */
+  .carla{padding:30px 22px 0;border-radius:24px}
+  /* Footer sin desbordes */
+  .foot{padding:48px 0 26px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .foot-grid>div{min-width:0}
+  .foot-grid>div:first-child,.foot-grid>div:last-child{grid-column:1/-1}
+  .foot a{overflow-wrap:anywhere;padding:7px 0}
+  .foot .legal{text-align:left}
+}
 </style>
 </head>
 <body>
@@ -499,6 +688,7 @@ tbody tr:hover{background:var(--humo)}
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
   <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.5 2.5L16 9.5"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a0 0 0 0 1 0 0H7a0 0 0 0 1 0 0V3z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
@@ -522,36 +712,60 @@ tbody tr:hover{background:var(--humo)}
   <nav class="nav" id="nav">
     <div class="nav-in">
       <a class="logo" href="#top" aria-label="Preston — inicio"><b>PREST</b><span class="o"></span><b>N</b></a>
-      <div class="nav-links">
-        <a href="#productos">Productos</a>
-        <a href="#como">Cómo funciona</a>
-        <a href="#seguridad">Seguridad</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#respaldo"><span class="mi"><svg class="icon"><use href="#i-star"/></svg></span><span class="ml">Beneficios<small>Descuentos con Mutual Aginco</small></span></a>
+        <a href="#productos"><span class="mi"><svg class="icon"><use href="#i-grid"/></svg></span><span class="ml">Productos<small>Encontrá el tuyo según dónde trabajás</small></span></a>
+        <a href="#como"><span class="mi"><svg class="icon"><use href="#i-list"/></svg></span><span class="ml">Cómo funciona<small>4 pasos, 100% online</small></span></a>
+        <a href="#seguridad"><span class="mi"><svg class="icon"><use href="#i-lock"/></svg></span><span class="ml">Seguridad<small>Tus datos, protegidos</small></span></a>
+        <div class="m-foot">
+          <a class="m-wa" href="https://wa.me/5493412521743?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20un%20pr%C3%A9stamo%20Preston." target="_blank" rel="noopener noreferrer"><span class="mi"><svg class="icon"><use href="#i-wa"/></svg></span><span class="ml">Escribinos por WhatsApp<small>+54 9 341 252-1743</small></span></a>
+          <button class="btn btn-rojo m-cta" onclick="closeNav();go('onboarding')">Pedí tu préstamo <svg class="icon sm"><use href="#i-arrow"/></svg></button>
+        </div>
       </div>
       <div class="nav-cta">
         <button class="btn btn-rojo" onclick="go('onboarding')">Solicitar <svg class="icon sm"><use href="#i-arrow"/></svg></button>
-        <button class="nav-toggle" onclick="toggleNav(this)" aria-label="Abrir menú" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <button class="nav-toggle" onclick="toggleNav(this)" aria-label="Abrir menú" aria-controls="navLinks" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </nav>
+  <div class="nav-scrim" onclick="closeNav()" aria-hidden="true"></div>
 
   <!-- HERO -->
-  <header class="hero" id="top">
+  <header class="hero" id="top" style="--herobg:url('assets/representacion/hero-ffaa.jpg')">
     <div class="wrap hero-grid">
-      <div class="reveal">
-        <span class="pill"><span class="pulse"></span> Acreditación inmediata</span>
-        <h1>Tu préstamo, online y <span class="mark">100% seguro</span>.</h1>
-        <p class="lead">Solicitá hasta $10.000.000. Préstamos personales para empleados públicos, fuerzas armadas y de seguridad, jubilados y pensionados. Evaluamos tu situación y te acompañamos desde la solicitud hasta la acreditación.</p>
+      <div class="hero-txt reveal">
+        <h1>Más respaldo, más beneficios</h1>
+        <p class="lead">Pedí tu préstamo 100% online y sumá los beneficios de Mutual Aginco.</p>
         <div class="hero-cta">
           <button class="btn btn-rojo" onclick="go('onboarding')">Pedí tu préstamo <svg class="icon sm"><use href="#i-arrow"/></svg></button>
-          <button class="btn btn-ghost" onclick="scrollToId('productos')">¿Puedo pedirlo? <svg class="icon sm"><use href="#i-list"/></svg></button>
+          <button class="btn btn-ghost" onclick="scrollToId('respaldo')">Conocé los beneficios <svg class="icon sm"><use href="#i-list"/></svg></button>
         </div>
-        <div class="trust">
-          <div class="t"><b class="tnum">$10M</b><span>Monto máximo</span></div>
-          <div class="t"><b class="tnum">36</b><span>Cuotas hasta</span></div>
-          <div class="t"><b>Automática</b><span>Acreditación</span></div>
+        <div class="facts">
+          <div class="f"><b>$10M</b><span>Monto máximo</span></div>
+          <div class="f"><b>36</b><span>Cuotas hasta</span></div>
+          <div class="f"><b>Automática</b><span>Acreditación</span></div>
         </div>
       </div>
+      <div class="hero-chips">
+      <div class="hero-chip c1"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></span><span>Hasta 50% off en perfumería<small>Productos seleccionados en Farmacia Aginco</small></span></div>
+      <div class="hero-chip c2"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></span><span>10% extra en medicamentos<small>Además de tu obra social</small></span></div>
+      <div class="hero-chip c3"><span class="pill" style="box-shadow:none;padding:0;background:none"><span class="pulse"></span> Acreditación inmediata</span></div>
+      </div>
+    </div>
+  </header>
 
+  <!-- RESPALDO INSTITUCIONAL + SIMULADOR -->
+  <section class="respaldo" id="respaldo">
+    <div class="wrap respaldo-in">
+      <div>
+        <h2>Los beneficios de <span class="mark">Mutual Aginco</span>.</h2>
+        <p class="respaldo-lead">Somos representantes comerciales de <span style="display:inline-block;vertical-align:middle;background:#fff;border-radius:999px;padding:4px 13px;line-height:0;"><img src="assets/representacion/aginco.png" alt="Mutual Aginco" style="height:26px;width:auto"></span> <span class="rl2">Pedí tu préstamo 100% online y seguro.</span></p>
+        <div class="ben">
+          <div class="ben-card"><div class="ben-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></div><div><h3>Hasta 50% off en perfumería</h3><p>En productos seleccionados de Farmacia Aginco.</p></div></div>
+          <div class="ben-card"><div class="ben-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></div><div><h3>10% extra en medicamentos</h3><p>Además del descuento de tu obra social, en Farmacia Aginco.</p></div></div>
+        </div>
+        <p class="respaldo-note">Beneficios sujetos a las condiciones de Mutual Aginco.</p>
+      </div>
       <!-- SIMULADOR -->
       <div class="sim reveal" id="sim">
         <h3><svg class="icon sm" style="color:var(--rojo)"><use href="#i-calc"/></svg> Simulá tu préstamo</h3>
@@ -576,7 +790,7 @@ tbody tr:hover{background:var(--humo)}
         <p class="sim-note">Valores estimativos a modo ilustrativo. La cuota, tasa y plazo finales dependen del organismo, tu situación y la aprobación crediticia.</p>
       </div>
     </div>
-  </header>
+  </section>
 
   <!-- SELECTOR "SOY..." -->
   <section class="section" id="productos">
@@ -586,11 +800,11 @@ tbody tr:hover{background:var(--humo)}
           <span class="eyebrow" style="color:#ff5a5a">Encontrá tu producto</span>
           <h2>¿Dónde trabajás?</h2>
           <p class="sub">Elegí el grupo al que pertenecés y conocé las opciones disponibles. Cada solicitud se evalúa de forma personalizada.</p>
-          <div class="seg-tabs" id="segTabs">
-            <button class="seg-tab on" data-seg="0" onclick="setSeg(0)"><div class="ic"><svg class="icon"><use href="#i-building"/></svg></div><b>Empleado público nacional</b><span>Organismos del Estado nacional</span></button>
-            <button class="seg-tab" data-seg="1" onclick="setSeg(1)"><div class="ic"><svg class="icon"><use href="#i-shield"/></svg></div><b>Fuerzas Armadas y de Seguridad</b><span>Decreto 352/26</span></button>
-            <button class="seg-tab" data-seg="2" onclick="setSeg(2)"><div class="ic"><svg class="icon"><use href="#i-map"/></svg></div><b>Empleado provincial o municipal</b><span>CABA, Chubut, Santa Fe y más</span></button>
-            <button class="seg-tab" data-seg="3" onclick="setSeg(3)"><div class="ic"><svg class="icon"><use href="#i-clock"/></svg></div><b>Jubilado o pensionado</b><span>Activos y pasivos</span></button>
+          <div class="seg-tabs rail" id="segTabs">
+            <button class="seg-tab on" data-seg="0" onclick="setSeg(0)"><div class="ic"><svg class="icon"><use href="#i-building"/></svg></div><b>Empleado público nacional</b><span>Decreto 352/26 y Universidad Nacional de Rosario</span></button>
+            <button class="seg-tab" data-seg="1" onclick="setSeg(1)"><div class="ic"><svg class="icon"><use href="#i-shield"/></svg></div><b>Fuerzas Armadas y de Seguridad</b><span>Decreto 352/26 · activos y retirados</span></button>
+            <button class="seg-tab" data-seg="2" onclick="setSeg(2)"><div class="ic"><svg class="icon"><use href="#i-map"/></svg></div><b>Empleado público</b><span>Santa Fe, Ciudad de Buenos Aires y Municipalidad de Rosario</span></button>
+            <button class="seg-tab" data-seg="3" onclick="setSeg(3)"><div class="ic"><svg class="icon"><use href="#i-clock"/></svg></div><b>Jubilado o pensionado</b><span>Provincia de Santa Fe</span></button>
           </div>
           <div class="seg-result" id="segResult"></div>
         </div>
@@ -603,47 +817,56 @@ tbody tr:hover{background:var(--humo)}
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Todos los productos</span>
-        <h2>Para quiénes trabajamos</h2>
+        <h2>¿Qué productos ofrecemos?</h2>
         <p>Buscá tu organismo y conocé las opciones disponibles para vos.</p>
       </div>
-      <div class="groups">
+      <div class="groups rail">
         <div class="group reveal">
-          <div class="group-head"><div class="gi n1"><svg class="icon"><use href="#i-building"/></svg></div><div><h3>Administración Pública Nacional</h3><p>Empleados del Estado nacional</p></div></div>
+          <div class="group-head"><div class="gi n1"><svg class="icon"><use href="#i-building"/></svg></div><div><h3>Administración Pública Nacional</h3><p>Empleados del Estado nacional · Decreto 352/26</p></div></div>
           <div class="org-list">
             <div class="org-item"><span class="dot"></span><span class="nm">Administración Pública Nacional</span><span class="tag">Dto 352/26</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">ARCA (ex AFIP)</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">Organismos descentralizados</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">Organismos y entidades del Art. 8° de la Ley 24.156 (ministerios, fuerzas armadas y de seguridad)</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">Universidad Nacional de Rosario</span></div>
           </div>
         </div>
         <div class="group reveal">
-          <div class="group-head"><div class="gi n2"><svg class="icon"><use href="#i-shield"/></svg></div><div><h3>Fuerzas Armadas y de Seguridad</h3><p>Activos y retirados · Decreto 352/26</p></div></div>
+          <div class="group-head"><div class="gi n2"><svg class="icon"><use href="#i-shield"/></svg></div><div><h3>Fuerzas Armadas y de Seguridad</h3><p>Activos (Decreto 352/26) y retirados</p></div></div>
           <div class="org-list">
             <div class="org-item"><span class="dot"></span><span class="nm">Ejército Argentino</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Gendarmería Nacional</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Servicio Penitenciario Federal</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">Retirados de Fuerzas Armadas y de Seguridad</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">Retirados de las fuerzas de seguridad</span></div>
           </div>
         </div>
         <div class="group reveal">
-          <div class="group-head"><div class="gi n3"><svg class="icon"><use href="#i-map"/></svg></div><div><h3>Provincias y Ciudad</h3><p>Empleados provinciales y municipales</p></div></div>
+          <div class="group-head"><div class="gi n3"><svg class="icon"><use href="#i-map"/></svg></div><div><h3>Provincia y Ciudad</h3><p>Empleados públicos de Santa Fe, de la Ciudad de Buenos Aires y de la Municipalidad de Rosario</p></div></div>
           <div class="org-list">
-            <div class="org-item"><span class="dot"></span><span class="nm">Gobierno de la Ciudad (CABA)</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">Provincia de Chubut</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Provincia de Santa Fe</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">Municipalidades y Comunas</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">Gobierno de la Ciudad de Buenos Aires</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">Municipalidad de Rosario</span></div>
           </div>
         </div>
         <div class="group reveal">
-          <div class="group-head"><div class="gi n4"><svg class="icon"><use href="#i-clock"/></svg></div><div><h3>Jubilados y Pensionados</h3><p>Pasivos de cada organismo</p></div></div>
+          <div class="group-head"><div class="gi n4"><svg class="icon"><use href="#i-clock"/></svg></div><div><h3>Jubilados y Pensionados</h3><p>Provincia de Santa Fe</p></div></div>
           <div class="org-list">
-            <div class="org-item"><span class="dot"></span><span class="nm">Jubilados del Gobierno de Santa Fe</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">Empleados pasivos de la provincia de Chubut</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">Retirados de Fuerzas Nacionales</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">Jubilados y pensionados de la provincia de Santa Fe</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- CONVENIOS -->
+  <section class="section tight convenios" id="convenios">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Convenios</span>
+        <h2>Comercializamos los productos de</h2>
+      </div>
+      <ul class="conv-logos reveal"><li><img src="assets/representacion/aginco.png" alt="Mutual Aginco" style="height:54px"></li><li><img src="assets/convenios/agrupar.png" alt="Agrupar" style="height:54px"></li><li><img src="assets/convenios/ajp-poder-legislativo.png" alt="Asociación de Jubilados y Pensionados del Poder Legislativo" style="height:58px"></li><li><img src="assets/convenios/amparen.png" alt="Amparen" style="height:46px"></li></ul>
+    </div>
+  </section>
+
 
   <!-- CÓMO FUNCIONA -->
   <section class="section" id="como">
@@ -653,7 +876,7 @@ tbody tr:hover{background:var(--humo)}
         <h2>Con Preston es fácil</h2>
         <p>Sin turnos, acreditación inmediata. Lo solicitás online y te acompañamos en cada paso hasta la acreditación.</p>
       </div>
-      <div class="steps">
+      <div class="steps rail">
         <div class="step reveal"><div class="n"></div><h4>Elegí tu situación</h4><p>Decinos tu situación laboral y el organismo. Toma menos de un minuto.</p></div>
         <div class="step reveal"><div class="n"></div><h4>Completá el formulario</h4><p>Carga tus datos y adjuntanos tus últimos recibos de sueldo.</p></div>
         <div class="step reveal"><div class="n"></div><h4>Evaluamos tu solicitud</h4><p>Un ejecutivo valida tu caso y te confirma monto, cuota y plazo disponibles.</p></div>
@@ -670,7 +893,7 @@ tbody tr:hover{background:var(--humo)}
         <h2>Te acompañamos durante todo el proceso</h2>
         <p>Te ayudamos a acceder a opciones de préstamo de forma clara, segura y con acompañamiento personalizado desde la consulta hasta la acreditación.</p>
       </div>
-      <div class="feat-grid">
+      <div class="feat-grid rail">
         <div class="feat reveal"><div class="fi"><svg class="icon lg"><use href="#i-lock"/></svg></div><h4>100% seguro</h4><p>Tus datos protegidos: solo usamos tu información para evaluar tu solicitud.</p></div>
         <div class="feat reveal"><div class="fi"><svg class="icon lg"><use href="#i-bolt"/></svg></div><h4>Respuesta rápida</h4><p>Te contactamos en 24 horas hábiles para contarte tus opciones.</p></div>
         <div class="feat reveal"><div class="fi"><svg class="icon lg"><use href="#i-user"/></svg></div><h4>Acompañamiento real</h4><p>Te explicamos monto, cuota y plazo antes de avanzar, y te asignamos un asesor para acompañarte en todo momento.</p></div>
@@ -696,12 +919,15 @@ tbody tr:hover{background:var(--humo)}
     </div>
   </section>
 
+
   <!-- FOOTER -->
   <footer class="foot">
     <div class="wrap">
       <div class="foot-grid">
         <div>
           <a class="logo" href="#top" aria-label="Preston — inicio"><b>PREST</b><span class="o"></span><b>N</b></a>
+          <p class="foot-rep foot-by">Comercializamos productos de <img src="assets/representacion/aginco.png" alt="Mutual Aginco"></p>
+          
           <p>Préstamos personales de gestión digital para empleados públicos, fuerzas armadas y de seguridad, jubilados y pensionados.</p>
           <div class="social">
             <a href="https://www.instagram.com/preston.prestamosonline/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Preston"><svg class="icon sm"><use href="#i-ig"/></svg></a>
@@ -971,17 +1197,49 @@ function go(name){
 function scrollToId(id){closeNav();document.getElementById(id).scrollIntoView({behavior:'smooth'});}
 
 /* ====== Menú mobile ====== */
+function setNavIcon(open){
+  var t=document.querySelector('.nav-toggle');
+  if(!t) return;
+  t.setAttribute('aria-expanded',open);
+  t.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+  var u=t.querySelector('use'); if(u) u.setAttribute('href',open?'#i-x':'#i-menu');
+}
 function toggleNav(btn){
   var links=document.querySelector('.nav-links');
   var open=links.classList.toggle('open');
-  if(btn) btn.setAttribute('aria-expanded',open);
+  document.body.classList.toggle('nav-open',open);
+  setNavIcon(open);
 }
 function closeNav(){
   var links=document.querySelector('.nav-links');
   if(links) links.classList.remove('open');
-  var t=document.querySelector('.nav-toggle');
-  if(t) t.setAttribute('aria-expanded','false');
+  document.body.classList.remove('nav-open');
+  setNavIcon(false);
 }
+document.addEventListener('keydown',function(e){if(e.key==='Escape') closeNav();});
+
+/* ====== Carruseles mobile: puntos indicadores + tab activo visible ====== */
+(function(){
+  document.querySelectorAll('.rail').forEach(function(rail){
+    var items=rail.children; if(items.length<2) return;
+    var dots=document.createElement('div'); dots.className='rail-dots'; dots.setAttribute('aria-hidden','true');
+    for(var i=0;i<items.length;i++) dots.appendChild(document.createElement('i'));
+    rail.parentNode.insertBefore(dots,rail.nextSibling);
+    function sync(){
+      var x=rail.scrollLeft, best=0, d=1e9;
+      for(var i=0;i<items.length;i++){var dd=Math.abs(items[i].offsetLeft-rail.offsetLeft-18-x); if(dd<d){d=dd;best=i;}}
+      if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4) best=items.length-1;
+      [].forEach.call(dots.children,function(el,k){el.classList.toggle('on',k===best);});
+    }
+    var raf; rail.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(sync);},{passive:true});
+    sync();
+  });
+  var tabs=document.getElementById('segTabs');
+  if(tabs) tabs.addEventListener('click',function(e){
+    var b=e.target.closest('.seg-tab'); if(!b||tabs.scrollWidth<=tabs.clientWidth) return;
+    tabs.scrollTo({left:b.offsetLeft-tabs.offsetLeft-18,behavior:'smooth'});
+  });
+})();
 /* Cerrar el menú al elegir una opción o tocar fuera */
 document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',closeNav);});
 document.addEventListener('click',function(e){
@@ -1054,10 +1312,10 @@ updateSim();
 
 /* ====== Selector "Soy..." ====== */
 var segData=[
-  {h:'Administración Pública Nacional',d:'Empleados del Estado nacional bajo el Decreto 352/26, incluyendo ARCA y organismos descentralizados.',orgs:['Administración Pública Nacional','ARCA (ex AFIP)','Organismos descentralizados'],mx:'10.000.000'},
-  {h:'Fuerzas Armadas y de Seguridad',d:'Personal activo de las fuerzas a través del Decreto 352/26. Trato especializado por organismo.',orgs:['Ejército Argentino','Gendarmería Nacional','Servicio Penitenciario Federal'],mx:'10.000.000'},
-  {h:'Empleado provincial o municipal',d:'Empleados públicos de la Ciudad, provincias y municipios con los que Preston opera.',orgs:['GCBA','Chubut','Santa Fe','Municipalidades y Comunas'],mx:'10.000.000'},
-  {h:'Jubilado o pensionado',d:'Pasivos de organismos provinciales, nacionales y de las fuerzas.',orgs:['Jubilados Santa Fe','Pasivos Chubut','Retirados de Fuerzas'],mx:'10.000.000'}
+  {h:'Empleado público nacional',d:'Empleados de la Administración Pública Nacional bajo el Decreto 352/26, incluidos los organismos y entidades del Art. 8° de la Ley 24.156 (ministerios, fuerzas armadas y de seguridad), y de la Universidad Nacional de Rosario.',orgs:['Administración Pública Nacional','Organismos y entidades del Art. 8° (Ley 24.156)','Universidad Nacional de Rosario'],mx:'10.000.000'},
+  {h:'Fuerzas Armadas y de Seguridad',d:'Personal activo de las fuerzas, a través del Decreto 352/26, y retirados de las fuerzas de seguridad. Trato especializado por organismo.',orgs:['Ejército Argentino','Gendarmería Nacional','Servicio Penitenciario Federal','Retirados de las fuerzas de seguridad'],mx:'10.000.000'},
+  {h:'Empleado público',d:'Empleados públicos de la provincia de Santa Fe, del Gobierno de la Ciudad de Buenos Aires y de la Municipalidad de Rosario.',orgs:['Provincia de Santa Fe','Gobierno de la Ciudad de Buenos Aires','Municipalidad de Rosario'],mx:'10.000.000'},
+  {h:'Jubilado o pensionado',d:'Jubilados y pensionados de la provincia de Santa Fe.',orgs:['Provincia de Santa Fe'],mx:'10.000.000'}
 ];
 function setSeg(i){
   document.querySelectorAll('#segTabs .seg-tab').forEach(function(t){t.classList.toggle('on',+t.dataset.seg===i);});
@@ -1120,8 +1378,8 @@ var TREE={
     {l:'Fuerza de Seguridad o Defensa',h:'Nacional',i:'shield',go:'A2'},
     {l:'Universidad',i:'flag',go:'A3'},
     {l:'Empleado público provincial',i:'map',go:'A4'},
-    {l:'Empleado municipal',i:'building',go:'A5'},
-    {l:'Otro',h:'Empresa privada, monotributista',i:'user',end:{cat:'YAFUE',motivo:'empleador-no-incluido'}}
+    {l:'Municipalidad de Rosario',h:'Empleado municipal',i:'building',end:{cat:'MUNIC-ROSARIO'}},
+    {l:'Otro empleador',h:'Empresa privada, monotributista, otro',i:'user',end:{cat:'YAFUE',motivo:'empleador-no-incluido'}}
   ]},
 
   A2:{q:'¿A qué fuerza pertenecés?',o:[
@@ -1145,12 +1403,6 @@ var TREE={
     {l:'Santa Fe',i:'map',end:{cat:'PUBLICO-SF'}},
     {l:'Ciudad de Buenos Aires',i:'map',end:{cat:'PUBLICO-CABA'}},
     {l:'Otra provincia',i:'user',end:{cat:'YAFUE',motivo:'provincia-no-incluida'}}
-  ]},
-
-  A5:{q:'¿En qué municipio trabajás?',o:[
-    {l:'Municipalidad de Rosario',i:'building',end:{cat:'MUNIC-ROSARIO'}},
-    {l:'Otra municipalidad o comuna de Santa Fe',i:'building',end:{cat:'MUNIC-SF'}},
-    {l:'Municipio de otra provincia',i:'user',end:{cat:'YAFUE',motivo:'provincia-no-incluida'}}
   ]},
 
   /* ANSES no se ofrece: hoy no hay línea disponible (aclaración en f). */
