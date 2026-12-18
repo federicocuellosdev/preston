@@ -801,7 +801,7 @@ html,body{overflow-x:clip}
           <h2>¿Dónde trabajás?</h2>
           <p class="sub">Elegí el grupo al que pertenecés y conocé las opciones disponibles. Cada solicitud se evalúa de forma personalizada.</p>
           <div class="seg-tabs rail" id="segTabs">
-            <button class="seg-tab on" data-seg="0" onclick="setSeg(0)"><div class="ic"><svg class="icon"><use href="#i-building"/></svg></div><b>Empleado público nacional</b><span>Decreto 352/26 y Universidad Nacional de Rosario</span></button>
+            <button class="seg-tab on" data-seg="0" onclick="setSeg(0)"><div class="ic"><svg class="icon"><use href="#i-building"/></svg></div><b>Empleado público nacional</b><span>Universidad Nacional de Rosario</span></button>
             <button class="seg-tab" data-seg="1" onclick="setSeg(1)"><div class="ic"><svg class="icon"><use href="#i-shield"/></svg></div><b>Fuerzas Armadas y de Seguridad</b><span>Decreto 352/26 · activos y retirados</span></button>
             <button class="seg-tab" data-seg="2" onclick="setSeg(2)"><div class="ic"><svg class="icon"><use href="#i-map"/></svg></div><b>Empleado público</b><span>Santa Fe, Ciudad de Buenos Aires y Municipalidad de Rosario</span></button>
             <button class="seg-tab" data-seg="3" onclick="setSeg(3)"><div class="ic"><svg class="icon"><use href="#i-clock"/></svg></div><b>Jubilado o pensionado</b><span>Provincia de Santa Fe</span></button>
@@ -822,10 +822,8 @@ html,body{overflow-x:clip}
       </div>
       <div class="groups rail">
         <div class="group reveal">
-          <div class="group-head"><div class="gi n1"><svg class="icon"><use href="#i-building"/></svg></div><div><h3>Administración Pública Nacional</h3><p>Empleados del Estado nacional · Decreto 352/26</p></div></div>
+          <div class="group-head"><div class="gi n1"><svg class="icon"><use href="#i-building"/></svg></div><div><h3>Empleado público nacional</h3><p>Personal de la Universidad Nacional de Rosario</p></div></div>
           <div class="org-list">
-            <div class="org-item"><span class="dot"></span><span class="nm">Administración Pública Nacional</span><span class="tag">Dto 352/26</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">Organismos y entidades del Art. 8° de la Ley 24.156 (ministerios, fuerzas armadas y de seguridad)</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Universidad Nacional de Rosario</span></div>
           </div>
         </div>
@@ -835,7 +833,7 @@ html,body{overflow-x:clip}
             <div class="org-item"><span class="dot"></span><span class="nm">Ejército Argentino</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Gendarmería Nacional</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Servicio Penitenciario Federal</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">Retirados de las fuerzas de seguridad</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">Retirados de las Fuerzas Armadas y de Seguridad</span></div>
           </div>
         </div>
         <div class="group reveal">
@@ -937,7 +935,7 @@ html,body{overflow-x:clip}
         </div>
         <div>
           <h5>Productos</h5>
-          <a href="#productos">Empleados nacionales</a>
+          <a href="#productos">Universidad Nacional de Rosario</a>
           <a href="#productos">Fuerzas Armadas y Seguridad</a>
           <a href="#productos">Provincias y Ciudad</a>
           <a href="#productos">Jubilados y pensionados</a>
@@ -1312,8 +1310,8 @@ updateSim();
 
 /* ====== Selector "Soy..." ====== */
 var segData=[
-  {h:'Empleado público nacional',d:'Empleados de la Administración Pública Nacional bajo el Decreto 352/26, incluidos los organismos y entidades del Art. 8° de la Ley 24.156 (ministerios, fuerzas armadas y de seguridad), y de la Universidad Nacional de Rosario.',orgs:['Administración Pública Nacional','Organismos y entidades del Art. 8° (Ley 24.156)','Universidad Nacional de Rosario'],mx:'10.000.000'},
-  {h:'Fuerzas Armadas y de Seguridad',d:'Personal activo de las fuerzas, a través del Decreto 352/26, y retirados de las fuerzas de seguridad. Trato especializado por organismo.',orgs:['Ejército Argentino','Gendarmería Nacional','Servicio Penitenciario Federal','Retirados de las fuerzas de seguridad'],mx:'10.000.000'},
+  {h:'Empleado público nacional',d:'Personal de la Universidad Nacional de Rosario. Si sos personal de las Fuerzas Armadas o de Seguridad, elegí esa opción.',orgs:['Universidad Nacional de Rosario'],mx:'10.000.000'},
+  {h:'Fuerzas Armadas y de Seguridad',d:'Personal activo de las fuerzas, a través del Decreto 352/26, y retirados de las Fuerzas Armadas y de Seguridad. Trato especializado por organismo.',orgs:['Ejército Argentino','Gendarmería Nacional','Servicio Penitenciario Federal','Retirados de las Fuerzas Armadas y de Seguridad'],mx:'10.000.000'},
   {h:'Empleado público',d:'Empleados públicos de la provincia de Santa Fe, del Gobierno de la Ciudad de Buenos Aires y de la Municipalidad de Rosario.',orgs:['Provincia de Santa Fe','Gobierno de la Ciudad de Buenos Aires','Municipalidad de Rosario'],mx:'10.000.000'},
   {h:'Jubilado o pensionado',d:'Jubilados y pensionados de la provincia de Santa Fe.',orgs:['Provincia de Santa Fe'],mx:'10.000.000'}
 ];
