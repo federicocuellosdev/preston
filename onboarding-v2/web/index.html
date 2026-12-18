@@ -25,15 +25,9 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1759689501968849');
-/* Píxel heredado de /onboarding/ (v1). Convive durante la migración de
-   campañas Meta al píxel nuevo. Al estar ambos inicializados en la
-   misma página, cada fbq('track', ...) se dispara en los dos. */
 fbq('init', '1341954716529641');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1759689501968849&ev=PageView&noscript=1"/></noscript>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1341954716529641&ev=PageView&noscript=1"/></noscript>
 
@@ -390,6 +384,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:none;border-ra
 .ob-back:hover{color:var(--negro)}
 .ob-note{display:flex;gap:10px;padding:12px 13px;border-radius:12px;background:var(--humo);font-size:12.5px;color:var(--texto-suave);font-weight:600;line-height:1.45;margin-bottom:18px}
 .ob-note svg{flex:none;color:var(--texto-tenue);margin-top:1px}
+.ob-fine{font-size:11.5px;color:var(--texto-tenue);line-height:1.45;margin:14px 2px 0}
 .ob-err{padding:11px 13px;border-radius:11px;background:rgba(221,79,56,.08);color:var(--alerta);font-size:12.5px;font-weight:700;margin-bottom:14px;line-height:1.4}
 .field .opc{font-weight:700;color:var(--texto-tenue);font-size:11.5px;margin-left:5px}
 /* Carga de documentación */
@@ -593,7 +588,7 @@ tbody tr:hover{background:var(--humo)}
           <p class="sub">Elegí el grupo al que pertenecés y conocé las opciones disponibles. Cada solicitud se evalúa de forma personalizada.</p>
           <div class="seg-tabs" id="segTabs">
             <button class="seg-tab on" data-seg="0" onclick="setSeg(0)"><div class="ic"><svg class="icon"><use href="#i-building"/></svg></div><b>Empleado público nacional</b><span>Organismos del Estado nacional</span></button>
-            <button class="seg-tab" data-seg="1" onclick="setSeg(1)"><div class="ic"><svg class="icon"><use href="#i-shield"/></svg></div><b>Fuerzas Armadas y de Seguridad</b><span>Decreto 14/12</span></button>
+            <button class="seg-tab" data-seg="1" onclick="setSeg(1)"><div class="ic"><svg class="icon"><use href="#i-shield"/></svg></div><b>Fuerzas Armadas y de Seguridad</b><span>Decreto 352/26</span></button>
             <button class="seg-tab" data-seg="2" onclick="setSeg(2)"><div class="ic"><svg class="icon"><use href="#i-map"/></svg></div><b>Empleado provincial o municipal</b><span>CABA, Chubut, Santa Fe y más</span></button>
             <button class="seg-tab" data-seg="3" onclick="setSeg(3)"><div class="ic"><svg class="icon"><use href="#i-clock"/></svg></div><b>Jubilado o pensionado</b><span>Activos y pasivos</span></button>
           </div>
@@ -615,13 +610,13 @@ tbody tr:hover{background:var(--humo)}
         <div class="group reveal">
           <div class="group-head"><div class="gi n1"><svg class="icon"><use href="#i-building"/></svg></div><div><h3>Administración Pública Nacional</h3><p>Empleados del Estado nacional</p></div></div>
           <div class="org-list">
-            <div class="org-item"><span class="dot"></span><span class="nm">Administración Pública Nacional</span><span class="tag">Dto 14/12</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">Administración Pública Nacional</span><span class="tag">Dto 352/26</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">ARCA (ex AFIP)</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Organismos descentralizados</span></div>
           </div>
         </div>
         <div class="group reveal">
-          <div class="group-head"><div class="gi n2"><svg class="icon"><use href="#i-shield"/></svg></div><div><h3>Fuerzas Armadas y de Seguridad</h3><p>Activos y retirados · Decreto 14/12</p></div></div>
+          <div class="group-head"><div class="gi n2"><svg class="icon"><use href="#i-shield"/></svg></div><div><h3>Fuerzas Armadas y de Seguridad</h3><p>Activos y retirados · Decreto 352/26</p></div></div>
           <div class="org-list">
             <div class="org-item"><span class="dot"></span><span class="nm">Ejército Argentino</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Gendarmería Nacional</span></div>
@@ -643,7 +638,6 @@ tbody tr:hover{background:var(--humo)}
           <div class="org-list">
             <div class="org-item"><span class="dot"></span><span class="nm">Jubilados del Gobierno de Santa Fe</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Empleados pasivos de la provincia de Chubut</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">ANSES</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Retirados de Fuerzas Nacionales</span></div>
           </div>
         </div>
@@ -903,8 +897,45 @@ function obCookie(name){
   var m=document.cookie.match(new RegExp('(?:^|; )'+name.replace(/([.$?*|{}()\[\]\\\/\+^])/g,'\\$1')+'=([^;]*)'));
   return m?decodeURIComponent(m[1]):null;
 }
+/* Attribution: captura utm_* y fbclid de la URL de entrada y los persiste
+   30 días en localStorage. Modelo "last touch": si la próxima entrada trae
+   nuevas UTMs se pisan; si no trae, se mantiene el valor anterior. Así el
+   backend las guarda en los custom fields del lead en Kommo. */
+var OB_ATTR_KEY='preston_attr', OB_ATTR_TTL=30*24*60*60*1000;
+function obCaptureAttribution(){
+  try{
+    var qs=new URLSearchParams(location.search);
+    var keys=['utm_source','utm_medium','utm_campaign','utm_content','fbclid'];
+    var captured={}, touched=false;
+    keys.forEach(function(k){ var v=qs.get(k); if(v){ captured[k]=v; touched=true; } });
+    if(!touched) return;
+    captured.first_touch_url=location.href;
+    captured.captured_at=Date.now();
+    localStorage.setItem(OB_ATTR_KEY,JSON.stringify(captured));
+  }catch(e){}
+}
+function obAttributionCtx(){
+  try{
+    var raw=localStorage.getItem(OB_ATTR_KEY); if(!raw) return {};
+    var d=JSON.parse(raw);
+    if(!d.captured_at||(Date.now()-d.captured_at)>OB_ATTR_TTL){
+      localStorage.removeItem(OB_ATTR_KEY); return {};
+    }
+    return {
+      utm_source:d.utm_source||null, utm_medium:d.utm_medium||null,
+      utm_campaign:d.utm_campaign||null, utm_content:d.utm_content||null,
+      fbclid:d.fbclid||null, first_touch_url:d.first_touch_url||null
+    };
+  }catch(e){ return {}; }
+}
 function obMetaCtx(){
-  return {fbp:obCookie('_fbp'), fbc:obCookie('_fbc'), event_source_url:location.href};
+  var attr=obAttributionCtx();
+  return {
+    fbp:obCookie('_fbp'), fbc:obCookie('_fbc'), event_source_url:location.href,
+    utm_source:attr.utm_source, utm_medium:attr.utm_medium,
+    utm_campaign:attr.utm_campaign, utm_content:attr.utm_content,
+    fbclid:attr.fbclid, first_touch_url:attr.first_touch_url
+  };
 }
 function route(key){
   var r=ROUTES[key]; if(!r||_suppressRoute) return;
@@ -1023,10 +1054,10 @@ updateSim();
 
 /* ====== Selector "Soy..." ====== */
 var segData=[
-  {h:'Administración Pública Nacional',d:'Empleados del Estado nacional bajo el Decreto 14/12, incluyendo ARCA y organismos descentralizados.',orgs:['Administración Pública Nacional','ARCA (ex AFIP)','Organismos descentralizados'],mx:'10.000.000'},
-  {h:'Fuerzas Armadas y de Seguridad',d:'Personal activo de las fuerzas a través del Decreto 14/12. Trato especializado por organismo.',orgs:['Ejército Argentino','Gendarmería Nacional','Servicio Penitenciario Federal'],mx:'10.000.000'},
+  {h:'Administración Pública Nacional',d:'Empleados del Estado nacional bajo el Decreto 352/26, incluyendo ARCA y organismos descentralizados.',orgs:['Administración Pública Nacional','ARCA (ex AFIP)','Organismos descentralizados'],mx:'10.000.000'},
+  {h:'Fuerzas Armadas y de Seguridad',d:'Personal activo de las fuerzas a través del Decreto 352/26. Trato especializado por organismo.',orgs:['Ejército Argentino','Gendarmería Nacional','Servicio Penitenciario Federal'],mx:'10.000.000'},
   {h:'Empleado provincial o municipal',d:'Empleados públicos de la Ciudad, provincias y municipios con los que Preston opera.',orgs:['GCBA','Chubut','Santa Fe','Municipalidades y Comunas'],mx:'10.000.000'},
-  {h:'Jubilado o pensionado',d:'Pasivos de organismos provinciales, nacionales y de las fuerzas. También ANSES.',orgs:['Jubilados Santa Fe','Pasivos Chubut','ANSES','Retirados de Fuerzas'],mx:'10.000.000'}
+  {h:'Jubilado o pensionado',d:'Pasivos de organismos provinciales, nacionales y de las fuerzas.',orgs:['Jubilados Santa Fe','Pasivos Chubut','Retirados de Fuerzas'],mx:'10.000.000'}
 ];
 function setSeg(i){
   document.querySelectorAll('#segTabs .seg-tab').forEach(function(t){t.classList.toggle('on',+t.dataset.seg===i);});
@@ -1093,7 +1124,7 @@ var TREE={
     {l:'Otro',h:'Empresa privada, monotributista',i:'user',end:{cat:'YAFUE',motivo:'empleador-no-incluido'}}
   ]},
 
-  A2:{q:'¿A qué fuerza pertenecés?',s:'Necesitamos la fuerza exacta: el decreto que aplica cambia según cuál sea.',o:[
+  A2:{q:'¿A qué fuerza pertenecés?',o:[
     {l:'Gendarmería Nacional',i:'shield',end:{cat:'FFSS-ACTIVO',sub:'GENDARMERIA'}},
     {l:'Policía Federal Argentina',i:'shield',end:{cat:'FFSS-ACTIVO',sub:'POLICIA FEDERAL'}},
     {l:'Ejército Argentino',i:'shield',end:{cat:'FFSS-ACTIVO',sub:'EJERCITO'}},
@@ -1122,8 +1153,9 @@ var TREE={
     {l:'Municipio de otra provincia',i:'user',end:{cat:'YAFUE',motivo:'provincia-no-incluida'}}
   ]},
 
-  B1:{q:'¿De dónde cobrás tus haberes?',o:[
-    {l:'ANSES',h:'Jubilación o pensión nacional',i:'flag',end:{cat:'JUBILADO-ANSES'}},
+  /* ANSES no se ofrece: hoy no hay línea disponible (aclaración en f). */
+  B1:{q:'¿De dónde cobrás tus haberes?',
+      f:'*Si cobrás tus haberes por ANSES, actualmente no tenemos una línea disponible para vos.',o:[
     {l:'Una caja provincial',i:'map',go:'B2'},
     {l:'Una fuerza de seguridad',h:'Retirado o pensionado',i:'shield',go:'B3'},
     {l:'Otro',i:'user',end:{cat:'YAFUE',motivo:'situacion-fuera-perfil'}}
@@ -1154,24 +1186,16 @@ var TREE={
 var BANCOS_APTOS=[['bsf','Banco de Santa Fe'],['bmr','Banco Municipal de Rosario (BMR)']];
 
 function reqFor(cat,sub){
-  if(cat==='FFSS-ACTIVO'){
-    /* TODO-NEGOCIO: confirmar con Sergio si el Decreto 14/12 sigue vigente
-       para GNA. Si venció, esta rama desaparece y todos usan 352/2026. */
-    var dec = sub==='GENDARMERIA' ? '14/12' : '352/2026';
-    return [
-      {t:'num',k:'disponible',l:'¿Conocés tu disponible por Decreto '+dec+'?',ph:'Ej. 850000',opc:true},
-      {t:'dni'}
-    ];
-  }
+  /* Fuerzas en actividad (todas, Gendarmería incluida): Decreto 352/2026.
+     Ya no se pregunta por el disponible; solo se pide el DNI. */
+  if(cat==='FFSS-ACTIVO') return [{t:'dni'}];
   if(cat==='FFSS-RETIRADO') return [
-    {t:'num',k:'disponible_afectacion',l:'¿Conocés tu disponible de afectación?',ph:'Ej. 420000',opc:true},
     {t:'file',k:'recibo',l:'Último recibo de haberes',hint:'PDF o imagen. Con esto verificamos tu caja pagadora.',n:1,opc:true}
   ];
-  if(cat==='MUNIC-SF'||cat==='JUBILADO-ANSES'){
-    var hab = cat==='JUBILADO-ANSES' ? 'haberes' : 'sueldo';
+  if(cat==='MUNIC-SF'){
     return [
       {t:'bank'},
-      {t:'file',k:'recibo',l:'Último recibo de '+hab,hint:'PDF o imagen.',n:1,opc:true},
+      {t:'file',k:'recibo',l:'Último recibo de sueldo',hint:'PDF o imagen.',n:1,opc:true},
       {t:'file',k:'movimientos',l:'Movimientos bancarios de los últimos 2 meses',hint:'Tienen que verse las 2 últimas acreditaciones. PDF o ticket de cajero.',n:1},
       {t:'yesno',k:'tarjeta',l:'¿Figuran pagos de tarjeta de crédito en esos movimientos?'},
       {t:'file',k:'resumen',l:'Último resumen de la tarjeta',n:1,dep:'tarjeta'}
@@ -1188,7 +1212,7 @@ var CAT_LABEL={
   'PUBLICO-SF':'Empleado público · Santa Fe','PUBLICO-CABA':'Empleado público · CABA',
   'PUBLICO-ER':'Entre Ríos','PUBLICO-CHUBUT':'Empleado público · Chubut',
   'MUNIC-SF':'Municipal · Santa Fe','MUNIC-ROSARIO':'Municipalidad de Rosario',
-  'JUBILADO-SF':'Jubilado · Santa Fe','JUBILADO-ANSES':'Jubilado o pensionado · ANSES',
+  'JUBILADO-SF':'Jubilado · Santa Fe',
   'FFSS-ACTIVO':'Fuerzas de seguridad · activo','FFSS-RETIRADO':'Fuerzas de seguridad · retirado',
   'UNR':'Universidad Nacional de Rosario','YAFUE':'Derivado a YAFUE'
 };
@@ -1282,6 +1306,7 @@ function obRenderQ(){
       '<div><b>'+o.l+'</b>'+(o.h?'<span>'+o.h+'</span>':'')+'</div>'+
       '<svg class="icon chk"><use href="#i-check"/></svg></button>';
   }).join('');
+  if(n.f) h+='<p class="ob-fine">'+n.f+'</p>';
   document.getElementById('obQ').innerHTML=h;
   ob.sel=null;
   obShow('q');
@@ -1351,16 +1376,22 @@ function obSubmitForm(){
     categoria_label:(ob.labels&&ob.labels.categoria)||null,
     detalle_label:(ob.labels&&ob.labels.detalle)||null,
     nombre:nombre, apellido:apellido, telefono:tel, dni:dni, email:ob.ans.email,
-    fbp:_ctx.fbp, fbc:_ctx.fbc, event_source_url:_ctx.event_source_url
+    fbp:_ctx.fbp, fbc:_ctx.fbc, event_source_url:_ctx.event_source_url,
+    utm_source:_ctx.utm_source, utm_medium:_ctx.utm_medium,
+    utm_campaign:_ctx.utm_campaign, utm_content:_ctx.utm_content,
+    fbclid:_ctx.fbclid, first_touch_url:_ctx.first_touch_url
   }).then(function(r){
     ob.busy=false;
     ob.lead=r.lead_id;
     ob.createdAt=new Date().toISOString();
-    /* Conversión: se generó un lead. GA (Google Ads) + Meta pixel browser-side.
-       El backend también manda Lead vía CAPI con el mismo event_id → Meta deduplica
-       en la ventana de 48 h, cuenta 1 solo Lead aunque lleguen por los dos caminos. */
-    trackEvent('generate_lead','Lead',{lead_id:r.lead_id, categoria:ob.cat}, r.event_id);
-    if(window.gtag) gtag('event','conversion',{send_to:'AW-11454575160/BkbtCOfg7dUcELjk-9Uq',value:1.0,currency:'ARS'});
+    /* Conversión: solo si Kommo creó un lead NUEVO. En reintentos
+       (lead_reutilizado) y reaperturas de Perdidos (lead_solo_nota) no se
+       dispara: el backend tampoco manda CAPI en esos casos. Así Meta y
+       Kommo quedan 1:1 (brief 27/11/2026). */
+    if(!r.lead_reutilizado && !r.lead_solo_nota){
+      trackEvent('generate_lead','Lead',{lead_id:r.lead_id, categoria:ob.cat}, r.event_id);
+      if(window.gtag) gtag('event','conversion',{send_to:'AW-11454575160/BkbtCOfg7dUcELjk-9Uq',value:1.0,currency:'ARS'});
+    }
     /* El lead ya existe. A partir de acá nada se pierde. */
     /* UNR reactivada: sigue el flujo normal al Paso 3 (pide 3 recibos). */
     ob.estado='paso2_completo'; obSave();
@@ -1405,7 +1436,10 @@ function obConfirmYafue(){
       detalle_label:(ob.labels&&ob.labels.detalle)||null,
       nombre:ob.ans.nombre, apellido:ob.ans.apellido, telefono:ob.ans.telefono, dni:ob.ans.dni,
       email:ob.ans.email||null,
-      fbp:_ctxYafue.fbp, fbc:_ctxYafue.fbc, event_source_url:_ctxYafue.event_source_url
+      fbp:_ctxYafue.fbp, fbc:_ctxYafue.fbc, event_source_url:_ctxYafue.event_source_url,
+      utm_source:_ctxYafue.utm_source, utm_medium:_ctxYafue.utm_medium,
+      utm_campaign:_ctxYafue.utm_campaign, utm_content:_ctxYafue.utm_content,
+      fbclid:_ctxYafue.fbclid, first_touch_url:_ctxYafue.first_touch_url
     });
   }).then(function(r){
     ob.busy=false;
@@ -1414,9 +1448,12 @@ function obConfirmYafue(){
     if(!ob.lead){ ob.lead=r.lead_id; ob.createdAt=new Date().toISOString(); }
     ob.estado='derivado_yafue';
     obSave();
-    /* GA + Meta pixel browser con eventID compartido para dedup contra el Lead CAPI. */
-    trackEvent('generate_lead','Lead',{lead_id:r.lead_id, categoria:'YAFUE'}, r.event_id);
-    if(window.gtag) gtag('event','conversion',{send_to:'AW-11454575160/BkbtCOfg7dUcELjk-9Uq',value:1.0,currency:'ARS'});
+    /* Conversión solo si Kommo creó un lead NUEVO en YAFUE. Reintentos y
+       reaperturas de Perdidos no cuentan (mismo criterio que Preston). */
+    if(!r.lead_reutilizado && !r.lead_solo_nota){
+      trackEvent('generate_lead','Lead',{lead_id:r.lead_id, categoria:'YAFUE'}, r.event_id);
+      if(window.gtag) gtag('event','conversion',{send_to:'AW-11454575160/BkbtCOfg7dUcELjk-9Uq',value:1.0,currency:'ARS'});
+    }
     window.open('https://yafue.ar','_blank','noopener,noreferrer');
     reset();
     if(btn) btn.textContent='Ir a yafue.ar';
@@ -1636,6 +1673,7 @@ function filterRows(btn,st){
 /* Permite entrar directo a preston.com.ar/solicitar (deep link vía    */
 /* .htaccess). Si la URL es la home, se normaliza a '/'.                */
 (function(){
+  obCaptureAttribution();
   var p=location.pathname;
   var rel=p;
   if(BASE && rel.indexOf(BASE)===0) rel=rel.slice(BASE.length)||'/';
