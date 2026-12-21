@@ -419,72 +419,11 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:none;border-ra
 .spin{width:15px;height:15px;border-radius:999px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;display:inline-block;animation:spin .7s linear infinite;vertical-align:-2px;margin-left:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ===== Login ===== */
-.login-stage{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#1a1c22,#0a0b0e);padding:30px}
-.login-card{width:400px;max-width:100%;background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-lg);padding:36px}
-.login-card .logo{height:30px;margin-bottom:6px}
-.login-card .tag{font-size:13px;color:var(--texto-tenue);font-weight:700;margin-bottom:26px}
-.demo-box{background:var(--humo);border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:12.5px;color:var(--texto-suave)}
-.demo-box b{color:var(--texto);font-weight:800}
-.demo-box button{color:var(--rojo);font-weight:800;font-size:12.5px;margin-top:6px}
-
-/* ===== Panel interno ===== */
-.admin{display:grid;grid-template-columns:240px 1fr;min-height:100vh;background:var(--humo)}
-.side{background:var(--negro);color:#cfd3da;padding:24px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.side .logo{background-color:#fff;height:24px;margin:4px 6px 28px}
-.side nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font-weight:600;font-size:14.5px;color:#9aa0ab;margin-bottom:3px;transition:all var(--d1);cursor:pointer}
-.side nav a:hover{background:rgba(255,255,255,.06);color:#fff}
-.side nav a.on{background:var(--rojo);color:#fff}
-.side .who{margin-top:auto;padding:14px;background:rgba(255,255,255,.05);border-radius:14px;display:flex;align-items:center;gap:11px}
-.side .who .ava{width:38px;height:38px;border-radius:999px;background:var(--azul);color:#fff;display:grid;place-items:center;font-family:var(--disp);font-weight:700;flex:none}
-.side .who b{color:#fff;font-size:13.5px;display:block}
-.side .who span{font-size:11.5px;color:#9aa0ab}
-.main{padding:30px 36px;overflow-y:auto;max-height:100vh}
-.main-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
-.main-head h1{font-size:27px}
-.main-head p{font-size:13.5px;color:var(--texto-tenue);font-weight:600;margin-top:3px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
-.kpi{background:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--sh-sm);border:1px solid var(--linea)}
-.kpi .kt{font-size:12.5px;color:var(--texto-tenue);font-weight:700;display:flex;align-items:center;gap:8px}
-.kpi .kv{font-family:var(--disp);font-weight:800;font-size:32px;letter-spacing:-.03em;margin:10px 0 4px}
-.kpi .kd{font-size:12.5px;font-weight:700}
-.kpi .kd.up{color:var(--ok)} .kpi .kd.dn{color:var(--alerta)}
-.panel{background:#fff;border-radius:var(--r);box-shadow:var(--sh-sm);border:1px solid var(--linea);overflow:hidden;margin-bottom:24px}
-.panel-h{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--linea)}
-.panel-h h3{font-size:17px}
-.panel-h .fl{display:flex;gap:8px}
-.panel-h .fl button{font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;background:var(--humo);color:var(--texto-suave);transition:all var(--d1)}
-.panel-h .fl button.on{background:var(--negro);color:#fff}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-tenue);font-weight:800;padding:14px 22px;border-bottom:1px solid var(--linea)}
-td{padding:15px 22px;border-bottom:1px solid var(--linea);font-size:14px;font-weight:600}
-tr:last-child td{border-bottom:none}
-tbody tr{transition:background var(--d1)}
-tbody tr:hover{background:var(--humo)}
-.cust{display:flex;align-items:center;gap:11px}
-.cust .ava{width:34px;height:34px;border-radius:999px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;font-family:var(--disp);flex:none}
-.cust b{display:block;font-size:14px}
-.cust span{font-size:12px;color:var(--texto-tenue);font-weight:600}
+/* ===== Etiqueta de paso ===== */
 .badge{font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
 .badge::before{content:"";width:6px;height:6px;border-radius:999px;background:currentColor}
 .b-nuevo{background:rgba(23,67,130,.1);color:var(--azul)}
-.b-proceso{background:rgba(227,181,31,.14);color:#a9810a}
-.b-aprob{background:rgba(31,164,99,.12);color:var(--ok)}
-.b-doc{background:rgba(242,5,5,.08);color:var(--rojo)}
-.two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
-.bar-row{display:flex;align-items:center;gap:14px;padding:11px 0}
-.bar-row .bl{width:140px;font-size:13.5px;font-weight:700;flex:none}
-.bar-row .bt{flex:1;height:10px;background:var(--humo);border-radius:999px;overflow:hidden}
-.bar-row .bt i{display:block;height:100%;border-radius:999px;background:var(--rojo);width:0;transition:width 1s var(--ease-out)}
-.bar-row .bv{width:42px;text-align:right;font-family:var(--disp);font-weight:700;font-size:14px}
-@media(max-width:980px){.admin{grid-template-columns:1fr}.side{position:relative;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px}.side .logo{margin:0 16px 0 6px}.side nav{display:flex;gap:4px;flex-wrap:wrap}.side .who{display:none}.kpis{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}
-  .main{padding:22px 16px}
-  .main-head h1{font-size:23px}
-  .panel{overflow-x:auto}
-  table{min-width:540px}
-  .badge{white-space:nowrap}
-}
-@media(max-width:540px){.kpis{grid-template-columns:1fr 1fr;gap:12px}.kpi{padding:18px}.kpi .kv{font-size:27px}}
+@media(max-width:980px){.badge{white-space:nowrap}}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
@@ -708,10 +647,8 @@ html,body{overflow-x:clip}
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a0 0 0 0 1 0 0H7a0 0 0 0 1 0 0V3z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
-  <symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M7 9.5h0M17 14.5h0"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M9 20V4M14 20v-7M19 20V8"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2.2H4.5L6 16z"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.5 7.5h0"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14c-2.2 0-3.5 1.4-3.5 3.6V10H8v3.4h2.5V21H14v-7.6h2.4l.6-3.4H14V8.6c0-.4.3-.6.7-.6z"/></symbol>
@@ -991,7 +928,6 @@ html,body{overflow-x:clip}
           <a href="#como">Cómo funciona</a>
           <a href="#seguridad">Seguridad</a>
           <a href="#" onclick="go('onboarding');return false">Solicitar préstamo</a>
-          <a href="#" onclick="go('login');return false">Acceso equipo</a>
         </div>
         <div>
           <h5>Contacto</h5>
@@ -1050,84 +986,6 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
-<!-- =================================================================== -->
-<!-- ================= PANTALLA 3: LOGIN ============================== -->
-<!-- =================================================================== -->
-<section class="screen" data-screen="login">
-  <div class="login-stage">
-    <div class="login-card">
-      <span class="logo" role="img" aria-label="Preston"><b>PREST</b><span class="o"></span><b>N</b></span>
-      <p class="tag">Panel interno del equipo</p>
-      <div class="demo-box">
-        Acceso de prueba · <b>equipo@preston.com.ar</b> / <b>preston</b>
-        <br><button onclick="fillDemo()">Autocompletar credenciales</button>
-      </div>
-      <div class="field"><label>Email</label><input type="email" id="logUser" placeholder="equipo@preston.com.ar"></div>
-      <div class="field"><label>Contraseña</label><input type="password" id="logPass" placeholder="••••••••"></div>
-      <button class="btn btn-rojo btn-block" onclick="go('admin')">Ingresar <svg class="icon sm"><use href="#i-arrow"/></svg></button>
-      <div style="text-align:center;margin-top:18px"><a href="#" onclick="go('landing');return false" style="font-size:13.5px;color:var(--texto-tenue);font-weight:700">Volver al sitio público</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- =================================================================== -->
-<!-- ================= PANTALLA 4: PANEL INTERNO ====================== -->
-<!-- =================================================================== -->
-<section class="screen" data-screen="admin">
-  <div class="admin">
-    <aside class="side">
-      <span class="logo" role="img" aria-label="Preston"><b>PREST</b><span class="o" style="border-color:#fff"></span><b>N</b></span>
-      <nav>
-        <a class="on"><svg class="icon sm"><use href="#i-grid"/></svg> Resumen</a>
-        <a onclick="alert('Vista de demo')"><svg class="icon sm"><use href="#i-list"/></svg> Solicitudes</a>
-        <a onclick="alert('Vista de demo')"><svg class="icon sm"><use href="#i-chart"/></svg> Métricas</a>
-        <a onclick="alert('Vista de demo')"><svg class="icon sm"><use href="#i-money"/></svg> Acreditaciones</a>
-      </nav>
-      <div class="who"><div class="ava">OP</div><div><b>Octavio P.</b><span>Ejecutivo comercial</span></div></div>
-    </aside>
-    <main class="main">
-      <div class="main-head">
-        <div><h1>Resumen comercial</h1><p>Solicitudes y pipeline · semana en curso</p></div>
-        <button class="btn btn-ghost" onclick="go('landing')"><svg class="icon sm"><use href="#i-back"/></svg> Salir</button>
-      </div>
-      <div class="kpis">
-        <div class="kpi"><div class="kt"><svg class="icon sm"><use href="#i-list"/></svg> Solicitudes</div><div class="kv tnum">147</div><div class="kd up">+18% vs. semana previa</div></div>
-        <div class="kpi"><div class="kt"><svg class="icon sm"><use href="#i-check-c"/></svg> Aprobadas</div><div class="kv tnum">52</div><div class="kd up">35% de conversión</div></div>
-        <div class="kpi"><div class="kt"><svg class="icon sm"><use href="#i-doc"/></svg> Esperan documentación</div><div class="kv tnum">29</div><div class="kd dn">A seguir hoy</div></div>
-        <div class="kpi"><div class="kt"><svg class="icon sm"><use href="#i-money"/></svg> Acreditado</div><div class="kv tnum">$184M</div><div class="kd up">+22% mensual</div></div>
-      </div>
-      <div class="two-col">
-        <div class="panel">
-          <div class="panel-h">
-            <h3>Solicitudes recientes</h3>
-            <div class="fl"><button class="on" onclick="filterRows(this,'all')">Todas</button><button onclick="filterRows(this,'nuevo')">Nuevas</button><button onclick="filterRows(this,'proceso')">En proceso</button></div>
-          </div>
-          <table>
-            <thead><tr><th>Cliente</th><th>Segmento</th><th>Monto</th><th>Estado</th></tr></thead>
-            <tbody id="leadRows">
-              <tr data-st="nuevo"><td><div class="cust"><div class="ava" style="background:var(--rojo)">MG</div><div><b>María González</b><span>DNI 28.444.123</span></div></div></td><td>Jubilada Santa Fe</td><td class="tnum">$5.000.000</td><td><span class="badge b-nuevo">Nuevo</span></td></tr>
-              <tr data-st="proceso"><td><div class="cust"><div class="ava" style="background:var(--azul)">RA</div><div><b>Roberto Álvarez</b><span>DNI 22.109.880</span></div></div></td><td>Ejército Argentino</td><td class="tnum">$8.000.000</td><td><span class="badge b-proceso">En proceso</span></td></tr>
-              <tr data-st="doc"><td><div class="cust"><div class="ava" style="background:#2b2f37">LF</div><div><b>Lucía Ferreyra</b><span>DNI 35.770.214</span></div></div></td><td>ARCA</td><td class="tnum">$10.000.000</td><td><span class="badge b-doc">Falta doc.</span></td></tr>
-              <tr data-st="aprob"><td><div class="cust"><div class="ava" style="background:var(--ok)">DS</div><div><b>Diego Sosa</b><span>DNI 30.221.567</span></div></div></td><td>Gendarmería</td><td class="tnum">$6.500.000</td><td><span class="badge b-aprob">Aprobado</span></td></tr>
-              <tr data-st="proceso"><td><div class="cust"><div class="ava" style="background:var(--azul)">PM</div><div><b>Paula Medina</b><span>DNI 27.998.401</span></div></div></td><td>GCBA</td><td class="tnum">$4.000.000</td><td><span class="badge b-proceso">En proceso</span></td></tr>
-              <tr data-st="nuevo"><td><div class="cust"><div class="ava" style="background:var(--rojo)">HN</div><div><b>Hernán Nieva</b><span>DNI 33.610.092</span></div></div></td><td>Santa Fe (jubilado)</td><td class="tnum">$3.200.000</td><td><span class="badge b-nuevo">Nuevo</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="panel">
-          <div class="panel-h"><h3>Solicitudes por segmento</h3></div>
-          <div style="padding:14px 22px 22px">
-            <div class="bar-row"><span class="bl">Nacional + ARCA</span><span class="bt"><i data-w="82%"></i></span><span class="bv">41</span></div>
-            <div class="bar-row"><span class="bl">FF.AA. y Seguridad</span><span class="bt"><i data-w="68%"></i></span><span class="bv">34</span></div>
-            <div class="bar-row"><span class="bl">Provincias / CABA</span><span class="bt"><i data-w="54%"></i></span><span class="bv">27</span></div>
-            <div class="bar-row"><span class="bl">Jubilados</span><span class="bt"><i data-w="90%"></i></span><span class="bv">45</span></div>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-</section>
-
 <script>
 /* ====== Navegación entre pantallas ====== */
 /* ====== Ruteo por URL + medición por etapa (GA4 + Meta) ============= */
@@ -1140,8 +998,6 @@ html,body{overflow-x:clip}
 var BASE='';
 var ROUTES={
   landing:{p:'/',                          t:'Preston · Préstamos personales online'},
-  login:  {p:'/equipo',                    t:'Preston · Acceso equipo'},
-  admin:  {p:'/equipo/panel',              t:'Preston · Panel interno'},
   'ob:q':   {p:'/solicitar',               t:'Onboarding · Contanos tu situación'},
   'ob:form':{p:'/solicitar/datos',         t:'Onboarding · Tus datos'},
   'ob:docs':{p:'/solicitar/documentacion', t:'Onboarding · Documentación'},
@@ -1221,8 +1077,6 @@ function applyPath(path){
   var rel=path;
   if(BASE && rel.indexOf(BASE)===0) rel=rel.slice(BASE.length)||'/';
   if(/^\/solicitar/.test(rel))    return go('onboarding');
-  if(rel==='/equipo/panel')       return go('admin');
-  if(rel==='/equipo')             return go('login');
   return go('landing');
 }
 window.addEventListener('popstate',function(){
@@ -1234,7 +1088,6 @@ function go(name){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   var el=document.querySelector('[data-screen="'+name+'"]');
   if(el){el.classList.add('active');window.scrollTo(0,0);}
-  if(name==='admin') setTimeout(function(){animBars();animateCountersIn(document.querySelector('.admin'));},150);
   if(name==='onboarding') obEnter();   /* la URL del onboarding la fija obShow() según el paso */
   else route(name);
 }
@@ -1332,7 +1185,7 @@ function animateCount(el){
   requestAnimationFrame(step);
 }
 function animateCountersIn(scope){
-  (scope||document).querySelectorAll('.trust .t b, .kpi .kv').forEach(animateCount);
+  (scope||document).querySelectorAll('.trust .t b').forEach(animateCount);
 }
 
 /* ====== Reveal on scroll (+ dispara contadores del hero) ====== */
@@ -1978,19 +1831,6 @@ function obNext(){
   else go('landing');
 }
 
-/* ====== Login demo ====== */
-function fillDemo(){document.getElementById('logUser').value='equipo@preston.com.ar';document.getElementById('logPass').value='preston';}
-
-/* ====== Panel: barras y filtros ====== */
-function animBars(){document.querySelectorAll('.bar-row i').forEach(function(b){b.style.width=b.dataset.w;});}
-function filterRows(btn,st){
-  btn.parentElement.querySelectorAll('button').forEach(function(b){b.classList.remove('on');});
-  btn.classList.add('on');
-  document.querySelectorAll('#leadRows tr').forEach(function(r){
-    r.style.display=(st==='all'||r.dataset.st===st)?'':'none';
-  });
-}
-
 /* ====== Init de ruteo: restaurar pantalla desde la URL ============== */
 /* Permite entrar directo a preston.com.ar/solicitar (deep link vía    */
 /* .htaccess). Si la URL es la home, se normaliza a '/'.                */
@@ -1999,6 +1839,8 @@ function filterRows(btn,st){
   var p=location.pathname;
   var rel=p;
   if(BASE && rel.indexOf(BASE)===0) rel=rel.slice(BASE.length)||'/';
+  /* Direcciones viejas del panel de demostración, ya eliminado. */
+  if(/^\/equipo(\/|$)/.test(rel)){ location.replace('/'); return; }
   if(rel && rel!=='/' && rel!=='/index.html'){
     _suppressRoute=true; applyPath(p); _suppressRoute=false;
     try{ history.replaceState({key:'init'},'',p); }catch(e){}
