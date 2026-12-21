@@ -262,6 +262,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:none;border-ra
 .seg-result h4{font-size:20px;margin-bottom:6px}
 .seg-result .orgs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .seg-result .org{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--humo);color:var(--texto-suave)}
+.seg-result .seg-sub{font-size:14px;font-weight:700;margin:16px 0 0}
+.seg-result h4+.seg-sub{margin-top:8px}
+.seg-result .seg-sub+.orgs{margin-top:8px}
+.seg-list{margin:0;padding-left:20px;display:grid;gap:5px;font-size:15px}
 .seg-result .cta-box{text-align:right}
 .seg-result .cta-box .mx{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:-.03em}
 .seg-result .cta-box .mx span{color:var(--rojo)}
@@ -269,7 +273,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:none;border-ra
 @media(max-width:430px){.seg-tabs{grid-template-columns:1fr;gap:10px}.seg-tab{padding:16px}.seg-tab .ic{margin-bottom:12px}.seg-tab b{min-height:0}}
 
 /* ===== Índice agrupado ===== */
-.groups{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 .group{background:#fff;border-radius:var(--r-lg);padding:28px;box-shadow:var(--sh-sm);border:1px solid var(--linea);transition:box-shadow var(--d2) var(--ease-out),transform var(--d2) var(--ease-out),border-color var(--d2)}
 .group:hover{box-shadow:var(--sh-md);transform:translateY(-3px);border-color:rgba(242,5,5,.28)}
 .group-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
@@ -283,6 +287,13 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:none;border-ra
 .org-item .dot{width:7px;height:7px;border-radius:999px;background:var(--rojo);flex:none}
 .org-item .nm{font-weight:600;font-size:14.5px}
 .org-item .tag{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--texto-tenue);background:var(--humo);padding:3px 9px;border-radius:999px}
+.org-acc{border-top:1px solid var(--linea)}
+.org-acc summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 4px;font-weight:700;font-size:15px;cursor:pointer;list-style:none;border-radius:8px}
+.org-acc summary::-webkit-details-marker{display:none}
+.org-acc summary:focus-visible{outline:3px solid var(--azul-claro);outline-offset:-2px}
+.org-acc summary .icon{flex:none;transition:transform var(--d2) var(--ease-out)}
+.org-acc[open] summary .icon{transform:rotate(180deg)}
+.org-acc[open]{padding-bottom:8px}
 @media(max-width:860px){.groups{grid-template-columns:1fr}}
 
 /* ===== Cómo funciona ===== */
@@ -512,7 +523,10 @@ tbody tr:hover{background:var(--humo)}
 .respaldo-by{display:flex;align-items:center;gap:14px;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--texto-suave)}
 .respaldo-by img{height:34px;width:auto;mix-blend-mode:multiply}
 @media(max-width:860px){.respaldo-in{grid-template-columns:1fr;gap:34px}.hero{padding-top:164px}.announce{font-size:12.5px;padding:8px 14px}.respaldo{padding:56px 0}.hero-photo img{height:340px}.hero-photo::before{right:-12px;top:-18px;width:120px;height:120px}.hero-chip.c1{left:8px}.hero-chip.c2{right:8px}}
-.foot .foot-by{display:flex;align-items:center;gap:12px;margin:16px 0 4px}.foot .foot-by img{height:26px;width:auto;filter:grayscale(1) invert(1);mix-blend-mode:screen;opacity:.95}.respaldo h2,.respaldo-lead,.respaldo-benef{text-wrap:balance}.foot-aginco{background:#fff;border-radius:var(--r-sm);padding:14px 18px;display:inline-block;margin:6px 0 14px}
+.foot-logos{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(2,112px);gap:8px}
+.foot-logos li{background:#fff;border-radius:10px;height:46px;padding:6px 10px;display:flex;align-items:center;justify-content:center}
+.foot-logos img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.respaldo h2,.respaldo-lead,.respaldo-benef{text-wrap:balance}.foot-aginco{background:#fff;border-radius:var(--r-sm);padding:14px 18px;display:inline-block;margin:6px 0 14px}
 .foot-aginco img{display:block;height:38px;width:auto;mix-blend-mode:multiply}
 .foot .foot-rep{font-size:13.5px;color:#cfd3da;max-width:26em;margin-bottom:6px}
 .foot .foot-rep a{display:inline;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0}
@@ -648,6 +662,7 @@ html,body{overflow-x:clip}
   .seg-result{margin-top:14px;padding:20px;gap:16px}
   .seg-result .cta-box .btn{width:100%;justify-content:center}
   /* Productos, pasos, seguridad */
+  .groups{align-items:stretch}
   .groups>.group{padding:22px}
   .steps>.step{flex-basis:72%}
   .feat-grid>.feat{flex-basis:78%}
@@ -676,6 +691,7 @@ html,body{overflow-x:clip}
 
 <!-- ============ SPRITE DE ICONOS ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M15 21V9h3a1 1 0 0 1 1 1v11M8 8h2M8 12h2M8 16h2"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.5-6.5-10A6.5 6.5 0 0 1 12 4.5 6.5 6.5 0 0 1 18.5 11c0 4.5-6.5 10-6.5 10z"/><circle cx="12" cy="11" r="2.4"/></symbol>
@@ -801,8 +817,8 @@ html,body{overflow-x:clip}
           <h2>¿Dónde trabajás?</h2>
           <p class="sub">Elegí el grupo al que pertenecés y conocé las opciones disponibles. Cada solicitud se evalúa de forma personalizada.</p>
           <div class="seg-tabs rail" id="segTabs">
-            <button class="seg-tab on" data-seg="0" onclick="setSeg(0)"><div class="ic"><svg class="icon"><use href="#i-building"/></svg></div><b>Empleado público nacional</b><span>Universidad Nacional de Rosario</span></button>
-            <button class="seg-tab" data-seg="1" onclick="setSeg(1)"><div class="ic"><svg class="icon"><use href="#i-shield"/></svg></div><b>Fuerzas Armadas y de Seguridad</b><span>Decreto 352/26 · activos y retirados</span></button>
+            <button class="seg-tab on" data-seg="0" onclick="setSeg(0)"><div class="ic"><svg class="icon"><use href="#i-building"/></svg></div><b>Empleado público nacional</b><span>ARCA, INTA, ENACOM, Poder Judicial de la Nación, PAMI y UNR</span></button>
+            <button class="seg-tab" data-seg="1" onclick="setSeg(1)"><div class="ic"><svg class="icon"><use href="#i-shield"/></svg></div><b>Fuerzas Armadas y de Seguridad</b><span>Activos (Decreto 352/26) y retirados</span></button>
             <button class="seg-tab" data-seg="2" onclick="setSeg(2)"><div class="ic"><svg class="icon"><use href="#i-map"/></svg></div><b>Empleado público</b><span>Santa Fe, Ciudad de Buenos Aires y Municipalidad de Rosario</span></button>
             <button class="seg-tab" data-seg="3" onclick="setSeg(3)"><div class="ic"><svg class="icon"><use href="#i-clock"/></svg></div><b>Jubilado o pensionado</b><span>Provincia de Santa Fe</span></button>
           </div>
@@ -816,28 +832,52 @@ html,body{overflow-x:clip}
   <section class="section tight">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">Todos los productos</span>
+        <span class="eyebrow">Nuestros productos</span>
         <h2>¿Qué productos ofrecemos?</h2>
-        <p>Buscá tu organismo y conocé las opciones disponibles para vos.</p>
+        <p>Préstamos personales para quienes cobran del sector público. En algunos organismos son créditos con descuento de haberes: la cuota se descuenta directamente de tu sueldo o jubilación, sin que tengas que hacer el pago aparte.</p>
       </div>
       <div class="groups rail">
         <div class="group reveal">
-          <div class="group-head"><div class="gi n1"><svg class="icon"><use href="#i-building"/></svg></div><div><h3>Empleado público nacional</h3><p>Personal de la Universidad Nacional de Rosario</p></div></div>
+          <div class="group-head"><div class="gi n1"><svg class="icon"><use href="#i-building"/></svg></div><div><h3>Empleado público nacional</h3><p>Personal de organismos nacionales</p></div></div>
           <div class="org-list">
+            <div class="org-item"><span class="dot"></span><span class="nm">ARCA</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">INTA</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">ENACOM</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">Poder Judicial de la Nación</span></div>
+            <div class="org-item"><span class="dot"></span><span class="nm">Personal de PAMI</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Universidad Nacional de Rosario</span></div>
           </div>
         </div>
         <div class="group reveal">
-          <div class="group-head"><div class="gi n2"><svg class="icon"><use href="#i-shield"/></svg></div><div><h3>Fuerzas Armadas y de Seguridad</h3><p>Activos (Decreto 352/26) y retirados</p></div></div>
+          <div class="group-head"><div class="gi n2"><svg class="icon"><use href="#i-shield"/></svg></div><div><h3>Fuerzas Armadas y de Seguridad</h3><p>Activos (Decreto 352/26) y retirados. Tocá cada grupo para ver el detalle.</p></div></div>
           <div class="org-list">
-            <div class="org-item"><span class="dot"></span><span class="nm">Ejército Argentino</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">Gendarmería Nacional</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">Servicio Penitenciario Federal</span></div>
-            <div class="org-item"><span class="dot"></span><span class="nm">Retirados de las Fuerzas Armadas y de Seguridad</span></div>
+            <details class="org-acc"><summary>Fuerzas Armadas, activos<svg class="icon sm" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="org-item"><span class="dot"></span><span class="nm">Fuerza Aérea Argentina</span></div>
+              <div class="org-item"><span class="dot"></span><span class="nm">Armada Argentina</span></div>
+              <div class="org-item"><span class="dot"></span><span class="nm">Ejército Argentino</span></div>
+            </details>
+            <details class="org-acc"><summary>Fuerzas de Seguridad, activos<svg class="icon sm" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="org-item"><span class="dot"></span><span class="nm">Gendarmería Nacional (GN)</span></div>
+              <div class="org-item"><span class="dot"></span><span class="nm">Servicio Penitenciario Federal (SPF)</span></div>
+              <div class="org-item"><span class="dot"></span><span class="nm">Policía Federal (PF)</span></div>
+              <div class="org-item"><span class="dot"></span><span class="nm">Policía de Seguridad Aeroportuaria (PSA)</span></div>
+            </details>
+            <details class="org-acc"><summary>Retirados (Caja de la Policía Federal)<svg class="icon sm" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="org-item"><span class="dot"></span><span class="nm">Policía Federal Argentina</span></div>
+              <div class="org-item"><span class="dot"></span><span class="nm">Gendarmería Nacional</span></div>
+              <div class="org-item"><span class="dot"></span><span class="nm">Prefectura Naval Argentina</span></div>
+              <div class="org-item"><span class="dot"></span><span class="nm">Servicio Penitenciario Federal</span></div>
+              <div class="org-item"><span class="dot"></span><span class="nm">Policía de Seguridad Aeroportuaria</span></div>
+              <div class="org-item"><span class="dot"></span><span class="nm">Policía de la Ciudad (personal transferido de la Policía Federal)</span></div>
+              <div class="org-item"><span class="dot"></span><span class="nm">Organismos de inteligencia</span></div>
+            </details>
+            <details class="org-acc"><summary>Otros retirados<svg class="icon sm" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="org-item"><span class="dot"></span><span class="nm">Policía provincial</span></div>
+            </details>
           </div>
         </div>
         <div class="group reveal">
-          <div class="group-head"><div class="gi n3"><svg class="icon"><use href="#i-map"/></svg></div><div><h3>Provincia y Ciudad</h3><p>Empleados públicos de Santa Fe, de la Ciudad de Buenos Aires y de la Municipalidad de Rosario</p></div></div>
+          <div class="group-head"><div class="gi n3"><svg class="icon"><use href="#i-map"/></svg></div><div><h3>Provincia y Ciudad</h3><p>Empleados públicos</p></div></div>
           <div class="org-list">
             <div class="org-item"><span class="dot"></span><span class="nm">Provincia de Santa Fe</span></div>
             <div class="org-item"><span class="dot"></span><span class="nm">Gobierno de la Ciudad de Buenos Aires</span></div>
@@ -924,7 +964,13 @@ html,body{overflow-x:clip}
       <div class="foot-grid">
         <div>
           <a class="logo" href="#top" aria-label="Preston — inicio"><b>PREST</b><span class="o"></span><b>N</b></a>
-          <p class="foot-rep foot-by">Comercializamos productos de <img src="assets/representacion/aginco.png" alt="Mutual Aginco"></p>
+          <p class="foot-rep">Comercializamos productos de</p>
+          <ul class="foot-logos">
+            <li><img src="assets/representacion/aginco.png" alt="Mutual Aginco"></li>
+            <li><img src="assets/convenios/agrupar.png" alt="Agrupar"></li>
+            <li><img src="assets/convenios/ajp-poder-legislativo.png" alt="Asociación de Jubilados y Pensionados del Poder Legislativo"></li>
+            <li><img src="assets/convenios/amparen.png" alt="Amparen"></li>
+          </ul>
           
           <p>Préstamos personales de gestión digital para empleados públicos, fuerzas armadas y de seguridad, jubilados y pensionados.</p>
           <div class="social">
@@ -935,7 +981,7 @@ html,body{overflow-x:clip}
         </div>
         <div>
           <h5>Productos</h5>
-          <a href="#productos">Universidad Nacional de Rosario</a>
+          <a href="#productos">Empleados públicos nacionales</a>
           <a href="#productos">Fuerzas Armadas y Seguridad</a>
           <a href="#productos">Provincias y Ciudad</a>
           <a href="#productos">Jubilados y pensionados</a>
@@ -1310,17 +1356,29 @@ updateSim();
 
 /* ====== Selector "Soy..." ====== */
 var segData=[
-  {h:'Empleado público nacional',d:'Personal de la Universidad Nacional de Rosario. Si sos personal de las Fuerzas Armadas o de Seguridad, elegí esa opción.',orgs:['Universidad Nacional de Rosario'],mx:'10.000.000'},
-  {h:'Fuerzas Armadas y de Seguridad',d:'Personal activo de las fuerzas, a través del Decreto 352/26, y retirados de las Fuerzas Armadas y de Seguridad. Trato especializado por organismo.',orgs:['Ejército Argentino','Gendarmería Nacional','Servicio Penitenciario Federal','Retirados de las Fuerzas Armadas y de Seguridad'],mx:'10.000.000'},
-  {h:'Empleado público',d:'Empleados públicos de la provincia de Santa Fe, del Gobierno de la Ciudad de Buenos Aires y de la Municipalidad de Rosario.',orgs:['Provincia de Santa Fe','Gobierno de la Ciudad de Buenos Aires','Municipalidad de Rosario'],mx:'10.000.000'},
+  {h:'Empleado público nacional',d:'Personal de organismos nacionales. Si sos personal de las Fuerzas Armadas o de Seguridad, elegí esa opción.',orgs:['ARCA','INTA','ENACOM','Poder Judicial de la Nación','Personal de PAMI','Universidad Nacional de Rosario'],mx:'10.000.000'},
+  {h:'Fuerzas Armadas y de Seguridad',grupos:[
+    {t:'Fuerzas Armadas · activos, Decreto 352/26',orgs:['Fuerza Aérea Argentina','Armada Argentina','Ejército Argentino']},
+    {t:'Fuerzas de Seguridad · activos, Decreto 352/26',orgs:['Gendarmería Nacional (GN)','Servicio Penitenciario Federal (SPF)','Policía Federal (PF)','Policía de Seguridad Aeroportuaria (PSA)']},
+    {t:'Retirados que cobran por la Caja de Retiros, Jubilaciones y Pensiones de la Policía Federal',orgs:['Policía Federal Argentina','Gendarmería Nacional','Prefectura Naval Argentina','Servicio Penitenciario Federal','Policía de Seguridad Aeroportuaria','Policía de la Ciudad (personal transferido de la Policía Federal)','Organismos de inteligencia']},
+    {t:'Otros retirados',orgs:['Policía provincial']}
+  ],mx:'10.000.000'},
+  {h:'Empleado público',lista:['Empleados públicos de la Provincia de Santa Fe','Empleados públicos del Gobierno de la Ciudad de Buenos Aires','Empleados públicos de la Municipalidad de Rosario'],mx:'10.000.000'},
   {h:'Jubilado o pensionado',d:'Jubilados y pensionados de la provincia de Santa Fe.',orgs:['Provincia de Santa Fe'],mx:'10.000.000'}
 ];
+/* Cuerpo de la tarjeta: `grupos` (subtítulo + etiquetas), `lista` (puntos)
+   o el formato simple `d` + `orgs`. */
+function segOrgs(l){return '<div class="orgs">'+l.map(function(o){return '<span class="org">'+o+'</span>';}).join('')+'</div>';}
+function segBody(s){
+  if(s.grupos) return s.grupos.map(function(g){return '<h5 class="seg-sub">'+g.t+'</h5>'+segOrgs(g.orgs);}).join('');
+  if(s.lista) return '<ul class="seg-list">'+s.lista.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+  return '<p style="color:var(--texto-suave);font-size:14.5px">'+s.d+'</p>'+segOrgs(s.orgs);
+}
 function setSeg(i){
   document.querySelectorAll('#segTabs .seg-tab').forEach(function(t){t.classList.toggle('on',+t.dataset.seg===i);});
   var s=segData[i];
   document.getElementById('segResult').innerHTML=
-    '<div><h4>'+s.h+'</h4><p style="color:var(--texto-suave);font-size:14.5px">'+s.d+'</p>'+
-    '<div class="orgs">'+s.orgs.map(function(o){return '<span class="org">'+o+'</span>';}).join('')+'</div></div>'+
+    '<div><h4>'+s.h+'</h4>'+segBody(s)+'</div>'+
     '<div class="cta-box"><div style="font-size:12.5px;color:var(--texto-tenue);font-weight:700">Accedé hasta</div>'+
     '<div class="mx">$<span>'+s.mx+'</span></div>'+
     '<button class="btn btn-rojo" style="margin-top:12px" onclick="go(\'onboarding\')">Solicitar ahora</button></div>';
@@ -1375,6 +1433,7 @@ var TREE={
   A1:{q:'¿Dónde trabajás?',s:'Elegí el organismo que te paga el sueldo.',o:[
     {l:'Fuerza de Seguridad o Defensa',h:'Nacional',i:'shield',go:'A2'},
     {l:'Universidad',i:'flag',go:'A3'},
+    {l:'Organismo nacional',h:'ARCA, INTA, ENACOM, Poder Judicial de la Nación, PAMI',i:'building',go:'A6'},
     {l:'Empleado público provincial',i:'map',go:'A4'},
     {l:'Municipalidad de Rosario',h:'Empleado municipal',i:'building',end:{cat:'MUNIC-ROSARIO'}},
     {l:'Otro empleador',h:'Empresa privada, monotributista, otro',i:'user',end:{cat:'YAFUE',motivo:'empleador-no-incluido'}}
@@ -1403,6 +1462,15 @@ var TREE={
     {l:'Otra provincia',i:'user',end:{cat:'YAFUE',motivo:'provincia-no-incluida'}}
   ]},
 
+  A6:{q:'¿En qué organismo nacional trabajás?',o:[
+    {l:'ARCA',i:'building',end:{cat:'PUBLICO-NACIONAL',sub:'ARCA'}},
+    {l:'INTA',i:'building',end:{cat:'PUBLICO-NACIONAL',sub:'INTA'}},
+    {l:'ENACOM',i:'building',end:{cat:'PUBLICO-NACIONAL',sub:'ENACOM'}},
+    {l:'Poder Judicial de la Nación',i:'building',end:{cat:'PUBLICO-NACIONAL',sub:'PODER JUDICIAL'}},
+    {l:'PAMI',i:'building',end:{cat:'PUBLICO-NACIONAL',sub:'PAMI'}},
+    {l:'Otro organismo nacional',i:'user',end:{cat:'YAFUE',motivo:'empleador-no-incluido'}}
+  ]},
+
   /* ANSES no se ofrece: hoy no hay línea disponible (aclaración en f). */
   B1:{q:'¿De dónde cobrás tus haberes?',
       f:'*Si cobrás tus haberes por ANSES, actualmente no tenemos una línea disponible para vos.',o:[
@@ -1422,12 +1490,15 @@ var TREE={
       n:'No te preguntamos por tu caja pagadora. La verificamos nosotros con el recibo que subas en el próximo paso.',o:[
     {l:'Policía Federal Argentina',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'POLICIA FEDERAL'}},
     {l:'Gendarmería Nacional',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'GENDARMERIA'}},
-    {l:'Ejército Argentino',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'EJERCITO'}},
-    {l:'Armada Argentina',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'ARMADA'}},
-    {l:'Fuerza Aérea Argentina',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'FUERZA AEREA'}},
     {l:'Servicio Penitenciario Federal',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'PENITENCIARIA'}},
     {l:'Policía de Seguridad Aeroportuaria',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'PSA'}},
     {l:'Prefectura Naval Argentina',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'PREFECTURA'}},
+    {l:'Policía de la Ciudad',h:'Personal transferido de la Policía Federal',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'POLICIA DE LA CIUDAD'}},
+    {l:'Organismo de inteligencia',h:'SIDE, Inteligencia Militar u otro',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'INTELIGENCIA'}},
+    /* Retirados de las FFAA: sin línea de Preston, se ofrece YAFUE. */
+    {l:'Ejército Argentino',i:'shield',end:{cat:'YAFUE',sub:'EJERCITO',motivo:'fuerza-no-incluida'}},
+    {l:'Armada Argentina',i:'shield',end:{cat:'YAFUE',sub:'ARMADA',motivo:'fuerza-no-incluida'}},
+    {l:'Fuerza Aérea Argentina',i:'shield',end:{cat:'YAFUE',sub:'FUERZA AEREA',motivo:'fuerza-no-incluida'}},
     {l:'Policía provincial',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'POLICIA PROVINCIAL'}}
   ]}
 };
@@ -1454,11 +1525,12 @@ function reqFor(cat,sub){
   /* Excepciones: Municipalidad de Rosario y UNR mantienen 3 recibos. */
   if(cat==='MUNIC-ROSARIO'||cat==='UNR')
     return [{t:'file',k:'recibos',l:'Últimos 3 recibos de sueldo',hint:'PDF o imagen. Podés subirlos de a uno.',n:3,opc:true}];
-  /* Resto (PUBLICO-SF, PUBLICO-CABA, PUBLICO-ER, JUBILADO-SF): 1 recibo. */
+  /* Resto (PUBLICO-NACIONAL, PUBLICO-SF, PUBLICO-CABA, PUBLICO-ER, JUBILADO-SF): 1 recibo. */
   return [{t:'file',k:'recibo',l:'Último recibo de sueldo o haberes',hint:'PDF o imagen.',n:1,opc:true}];
 }
 
 var CAT_LABEL={
+  'PUBLICO-NACIONAL':'Empleado público · Nacional',
   'PUBLICO-SF':'Empleado público · Santa Fe','PUBLICO-CABA':'Empleado público · CABA',
   'PUBLICO-ER':'Entre Ríos',
   'MUNIC-SF':'Municipal · Santa Fe','MUNIC-ROSARIO':'Municipalidad de Rosario',
