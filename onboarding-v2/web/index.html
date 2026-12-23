@@ -464,6 +464,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:none;border-ra
 @media(max-width:860px){.respaldo-in{grid-template-columns:1fr;gap:34px}.hero{padding-top:164px}.announce{font-size:12.5px;padding:8px 14px}.respaldo{padding:56px 0}.hero-photo img{height:340px}.hero-photo::before{right:-12px;top:-18px;width:120px;height:120px}.hero-chip.c1{left:8px}.hero-chip.c2{right:8px}}
 .foot-logos{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(2,112px);gap:8px}
 .foot-logos li{background:#fff;border-radius:10px;height:46px;padding:6px 10px;display:flex;align-items:center;justify-content:center}
+.foot-logos li:last-child:nth-child(odd){grid-column:1/-1}
 .foot-logos img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .respaldo h2,.respaldo-lead,.respaldo-benef{text-wrap:balance}.foot-aginco{background:#fff;border-radius:var(--r-sm);padding:14px 18px;display:inline-block;margin:6px 0 14px}
 .foot-aginco img{display:block;height:38px;width:auto;mix-blend-mode:multiply}
@@ -608,9 +609,10 @@ html,body{overflow-x:clip}
   .sec-head{margin-bottom:22px}
   .section{padding:56px 0}
   .section.tight{padding:40px 0}
-  /* Convenios en grilla 2x2 pareja */
+  /* Convenios en grilla de 2; si la cantidad es impar, el último va a lo ancho */
   .conv-logos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .conv-logos li{min-width:0;min-height:92px;padding:16px}
+  .conv-logos li:last-child:nth-child(odd){grid-column:1/-1}
   .conv-logos img{max-width:100%;height:auto!important;max-height:52px}
   .convenios .sec-head h2{text-wrap:balance}
   /* Carla */
@@ -771,7 +773,7 @@ html,body{overflow-x:clip}
       <div class="sec-head reveal">
         <span class="eyebrow">Nuestros productos</span>
         <h2>¿Qué productos ofrecemos?</h2>
-        <p>Préstamos personales para quienes cobran del sector público. En algunos organismos son créditos con descuento de haberes: la cuota se descuenta directamente de tu sueldo o jubilación, sin que tengas que hacer el pago aparte.</p>
+        <p>Préstamos personales para quienes cobran del sector público. En todos los organismos son créditos con descuento de haberes: la cuota se descuenta directamente de tu sueldo o jubilación, sin que tengas que hacer el pago aparte.</p>
       </div>
       <div class="groups rail">
         <div class="group reveal">
@@ -808,7 +810,7 @@ html,body{overflow-x:clip}
               <div class="org-item"><span class="dot"></span><span class="nm">Policía de la Ciudad (personal transferido de la Policía Federal)</span></div>
               <div class="org-item"><span class="dot"></span><span class="nm">Organismos de inteligencia</span></div>
             </details>
-            <details class="org-acc"><summary>Otros retirados<svg class="icon sm" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <details class="org-acc"><summary>Otros pasivos<svg class="icon sm" aria-hidden="true"><use href="#i-chev"/></svg></summary>
               <div class="org-item"><span class="dot"></span><span class="nm">Policía provincial</span></div>
             </details>
           </div>
@@ -838,7 +840,7 @@ html,body{overflow-x:clip}
         <span class="eyebrow">Convenios</span>
         <h2>Comercializamos los productos de</h2>
       </div>
-      <ul class="conv-logos reveal"><li><img src="assets/representacion/aginco.png" alt="Mutual Aginco" style="height:54px"></li><li><img src="assets/convenios/agrupar.png" alt="Agrupar" style="height:54px"></li><li><img src="assets/convenios/ajp-poder-legislativo.png" alt="Asociación de Jubilados y Pensionados del Poder Legislativo" style="height:58px"></li><li><img src="assets/convenios/amparen.png" alt="Amparen" style="height:46px"></li></ul>
+      <ul class="conv-logos reveal"><li><img src="assets/representacion/aginco.png" alt="Mutual Aginco" style="height:54px"></li><li><img src="assets/convenios/agrupar.png" alt="Agrupar" style="height:54px"></li><li><img src="assets/convenios/ajp-poder-legislativo.png" alt="Asociación de Jubilados y Pensionados del Poder Legislativo" style="height:58px"></li><li><img src="assets/convenios/amparen.png" alt="Amparen" style="height:46px"></li><li><img src="assets/convenios/agilcred.png" alt="AgilCred" style="height:58px"></li></ul>
     </div>
   </section>
 
@@ -907,6 +909,7 @@ html,body{overflow-x:clip}
             <li><img src="assets/convenios/agrupar.png" alt="Agrupar"></li>
             <li><img src="assets/convenios/ajp-poder-legislativo.png" alt="Asociación de Jubilados y Pensionados del Poder Legislativo"></li>
             <li><img src="assets/convenios/amparen.png" alt="Amparen"></li>
+            <li><img src="assets/convenios/agilcred.png" alt="AgilCred"></li>
           </ul>
           
           <p>Préstamos personales de gestión digital para empleados públicos, fuerzas armadas y de seguridad, jubilados y pensionados.</p>
@@ -1214,7 +1217,7 @@ var segData=[
     {t:'Fuerzas Armadas · activos, Decreto 352/26',orgs:['Fuerza Aérea Argentina','Armada Argentina','Ejército Argentino']},
     {t:'Fuerzas de Seguridad · activos, Decreto 352/26',orgs:['Gendarmería Nacional (GN)','Servicio Penitenciario Federal (SPF)','Policía Federal (PF)','Policía de Seguridad Aeroportuaria (PSA)']},
     {t:'Retirados que cobran por la Caja de Retiros, Jubilaciones y Pensiones de la Policía Federal',orgs:['Policía Federal Argentina','Gendarmería Nacional','Prefectura Naval Argentina','Servicio Penitenciario Federal','Policía de Seguridad Aeroportuaria','Policía de la Ciudad (personal transferido de la Policía Federal)','Organismos de inteligencia']},
-    {t:'Otros retirados',orgs:['Policía provincial']}
+    {t:'Otros pasivos',orgs:['Policía provincial']}
   ],mx:'10.000.000'},
   {h:'Empleado público',lista:['Empleados públicos de la Provincia de Santa Fe','Empleados públicos del Gobierno de la Ciudad de Buenos Aires','Empleados públicos de la Municipalidad de Rosario'],mx:'10.000.000'},
   {h:'Jubilado o pensionado',d:'Jubilados y pensionados de la provincia de Santa Fe.',orgs:['Provincia de Santa Fe'],mx:'10.000.000'}
@@ -1352,7 +1355,7 @@ var TREE={
     {l:'Ejército Argentino',i:'shield',end:{cat:'YAFUE',sub:'EJERCITO',motivo:'fuerza-no-incluida'}},
     {l:'Armada Argentina',i:'shield',end:{cat:'YAFUE',sub:'ARMADA',motivo:'fuerza-no-incluida'}},
     {l:'Fuerza Aérea Argentina',i:'shield',end:{cat:'YAFUE',sub:'FUERZA AEREA',motivo:'fuerza-no-incluida'}},
-    {l:'Policía provincial',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'POLICIA PROVINCIAL'}}
+    {l:'Policía provincial',h:'Pasivos',i:'shield',end:{cat:'FFSS-RETIRADO',sub:'POLICIA PROVINCIAL'}}
   ]}
 };
 
